@@ -4,7 +4,7 @@
       <img src="work.gif" width="185" alt="Coding" />
     </td>
     <td width="1000" align="center" valign="middle">
-      <h1><b>Cap Kim Khanh</b></h1>
+      <h1><b>Kim Khanh (Kian) Cap</b></h1>
       <h3><b>Software &middot; AI Engineer</b></h3>
     </td>
   </tr>
