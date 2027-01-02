@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-alabaster: hsl(44 33% 98%);
+  --color-pearl: hsl(42 26% 94%);
+  --color-ivory-surface: hsl(45 50% 99%);
+  --color-ink: hsl(38 10% 10%);
+  --color-stone: hsl(36 8% 37%);
+  --color-hairline: hsl(43 28% 85%);
+  --color-gold: hsl(40 56% 50%);
+  --color-gold-deep: hsl(39 69% 35%);
+  --color-gold-bright: hsl(44 76% 67%);
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: transparent;
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 3px;
+  }
+}
+
+.font-display-title {
+  font-family: var(--font-display);
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 6.2vw, 5.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.section-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(120deg, hsl(39 69% 32%), hsl(42 74% 50%), hsl(39 69% 34%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, hsl(44 76% 64%), hsl(40 60% 48%));
+  color: hsl(38 14% 10%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  border: 1px solid hsl(40 58% 45%);
+  box-shadow: 0 12px 28px -8px hsl(40 58% 45% / 0.42);
+  transition: transform 220ms ease-out, box-shadow 220ms ease-out, filter 220ms ease-out;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px -8px hsl(40 58% 45% / 0.56);
+  filter: brightness(1.04);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 9999px;
+  background-color: hsl(45 50% 99% / 0.85);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  border: 1px solid var(--color-hairline);
+  box-shadow: 0 10px 24px -10px hsl(38 20% 40% / 0.14);
+  transition: transform 220ms ease-out, border-color 220ms ease-out, background-color 220ms ease-out;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-gold);
+  background-color: hsl(45 50% 99%);
+}
+
+.luxury-surface {
+  background-color: hsl(45 50% 99% / 0.82);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--color-hairline);
+  box-shadow: 0 24px 60px -20px hsl(38 24% 40% / 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.05s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.05s !important;
+    scroll-behavior: auto !important;
+  }
+}
