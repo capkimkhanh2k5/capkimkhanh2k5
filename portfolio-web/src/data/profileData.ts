@@ -15,7 +15,6 @@ export interface PersonalPhoto {
   aiObservation: LocalizedText;
   narrative: LocalizedText;
   caption: LocalizedText;
-  highlights: { label: LocalizedText; value: LocalizedText }[];
 }
 
 export interface ProjectCluster {
@@ -29,16 +28,10 @@ export interface ProjectCluster {
   architectureNote: LocalizedText;
   tech: string[];
   githubUrl: string;
-  centroid: [number, number, number];
-  accent: 'gold' | 'champagne';
   pipeline: {
     stage: string;
     label: LocalizedText;
     detail: string;
-  }[];
-  metrics: {
-    label: LocalizedText;
-    value: string;
   }[];
 }
 
@@ -61,25 +54,23 @@ export interface TechArsenalItem {
 
 export const OWNER_PROFILE = {
   handle: 'capkimkhanh2k5',
-  fullName: 'Cap Kim Khanh',
+  displayName: 'Kim Khanh (Karl) Cap',
   fullNameVi: 'Cáp Kim Khánh',
   birthYear: '2005',
   expectedGraduation: '2027',
   motto: 'Work so hard that it would be unreasonable for you not to succeed!',
   rolesSummary: 'Team Lead · AI Engineer · Backend · DevOps',
-  citadelImage: './images/quang-tri-citadel.png',
-  heroImage: './images/hero-ai-architect.png',
   role: {
-    vi: 'AI Engineer · ĐH Bách khoa Đà Nẵng (DUT)',
-    en: 'AI Engineer · Da Nang University of Science and Technology',
+    vi: 'Software · AI Engineer · ĐH Bách khoa Đà Nẵng (DUT)',
+    en: 'Software · AI Engineer · Da Nang University of Science and Technology',
   },
   university: {
     vi: 'Trường Đại học Bách khoa - Đại học Đà Nẵng (DUT)',
     en: 'Da Nang University of Science and Technology (DUT)',
   },
   hometown: {
-    vi: 'Thành cổ Quảng Trị, Quảng Trị',
-    en: 'Quang Tri Ancient Citadel, Quang Tri',
+    vi: 'Quảng Trị',
+    en: 'Quang Tri, Vietnam',
   },
   location: {
     vi: 'Quảng Trị → Đà Nẵng, Việt Nam',
@@ -112,64 +103,44 @@ export const PERSONAL_PHOTOS: PersonalPhoto[] = [
     objectPosition: 'object-[48%_28%]',
     tag: { vi: '2005 · QUẢNG TRỊ · DUT', en: '2005 · QUANG TRI · DUT' },
     headline: {
-      vi: 'Cáp Kim Khánh — Kỹ sư AI trẻ từ Quảng Trị',
-      en: 'Cap Kim Khanh — AI Engineer Shaped in Quang Tri',
+      vi: 'Kim Khanh (Karl) Cap — Software & AI Engineer',
+      en: 'Kim Khanh (Karl) Cap — Software & AI Engineer',
     },
     aiObservation: {
-      vi: 'AI nhận diện: Bình minh sớm phản chiếu sự kiên định từ Thành cổ Quảng Trị tới Bách khoa Đà Nẵng.',
-      en: 'AI Vision Lock: Early sunrise framing grounded discipline rooted in Quang Tri toward DUT Da Nang.',
+      vi: '01 / 04 · Khởi đầu kỷ luật từ Quảng Trị đến ĐH Bách khoa Đà Nẵng (DUT).',
+      en: '01 / 04 · Steady discipline rooted in Quang Tri toward DUT Da Nang.',
     },
     narrative: {
-      vi: 'Sinh năm 2005 tại vùng đất Thành cổ Quảng Trị giàu truyền thống kiên cường, tôi hiện theo học chuyên ngành AI Engineer tại Trường Đại học Bách khoa - Đại học Đà Nẵng (dự kiến tốt nghiệp 2027).',
-      en: 'Born in 2005 with heritage in historic Quang Tri Ancient Citadel, I am training as an AI Engineer at Da Nang University of Science and Technology (expected graduation 2027).',
+      vi: 'Sinh năm 2005 tại Quảng Trị, tôi đang theo học chuyên ngành AI Engineer tại Trường Đại học Bách khoa - Đại học Đà Nẵng (dự kiến tốt nghiệp 2027), tập trung xây dựng các hệ thống AI và phần mềm chạy thật trong sản xuất.',
+      en: 'Born in 2005 in Quang Tri, Vietnam, I am training as an AI Engineer at Da Nang University of Science and Technology (expected graduation 2027), focused on shipping production-grade software and AI systems.',
     },
     caption: {
       vi: 'Giữ kỷ luật bền bỉ từ những giờ đầu tiên mỗi ngày để biến mục tiêu lớn thành hiện thực.',
       en: 'Starting every morning with steady discipline and a clear roadmap for ambitious engineering.',
     },
-    highlights: [
-      {
-        label: { vi: 'Sinh năm · Đại học', en: 'Birth · University' },
-        value: { vi: '2005 · ĐH Bách khoa Đà Nẵng (2027)', en: '2005 · DUT Da Nang (2027)' },
-      },
-      {
-        label: { vi: 'Quê quán', en: 'Hometown' },
-        value: { vi: 'Thành cổ Quảng Trị', en: 'Quang Tri Ancient Citadel' },
-      },
-    ],
   },
   {
     id: 'photo-dome',
     chapterCode: '02',
     src: './personal-photos/web/khanh-artichoke-dome.jpg',
     objectPosition: 'object-[54%_22%]',
-    tag: { vi: 'TƯ DUY & KHẨU HIỆU', en: 'MINDSET & MOTTO' },
+    tag: { vi: 'TƯ DUY & KHẨU HIỆU', en: 'MINDSET & ETHOS' },
     headline: {
       vi: 'Biến Nỗ lực Vượt ngưỡng thành Tiêu chuẩn Kỹ thuật',
       en: 'Turning Relentless Effort into Engineering Standard',
     },
     aiObservation: {
-      vi: 'AI phân tích: Kết cấu mái vòm hình học tương đồng với cách thiết kế hệ thống RAG & Graph đa tầng.',
-      en: 'AI Vision Lock: Geometric structural symmetry echoes disciplined RAG & system topology design.',
+      vi: '02 / 04 · Giải bài toán phức tạp từ nguyên lý gốc và kiểm chứng chặt chẽ.',
+      en: '02 / 04 · First-principles system decomposition and rigorous validation.',
     },
     narrative: {
-      vi: 'Trước mọi bài toán AI phức tạp, tôi chọn cách đào sâu bản chất toán học, kiểm chứng dữ liệu nghiêm ngặt và không ngừng rèn giũa sản phẩm đến khi vận hành ổn định.',
-      en: 'Confronting hard AI engineering challenges means diving deep into architecture fundamentals, validating grounded retrieval, and refining every detail until production-ready.',
+      vi: 'Trước mọi bài toán AI hay hệ thống Backend hóc búa, tôi luôn chọn đào sâu bản chất toán học, kiểm chứng dữ liệu nghiêm ngặt và không ngừng rèn giũa sản phẩm đến khi đạt độ tin cậy cao nhất.',
+      en: 'Confronting demanding AI and backend engineering challenges means reasoning from first principles, validating grounded retrieval rigorously, and refining until reliable under load.',
     },
     caption: {
-      vi: 'Theo đuổi AI thực chiến — gắn kết mô hình thông minh với kiến trúc hệ thống vững chắc.',
-      en: 'Pursuing practical AI engineering — connecting intelligent models with resilient system architecture.',
+      vi: 'Work so hard that it would be unreasonable for you not to succeed!',
+      en: 'Work so hard that it would be unreasonable for you not to succeed!',
     },
-    highlights: [
-      {
-        label: { vi: 'Phương châm sống', en: 'Core Principle' },
-        value: { vi: 'Kỷ luật & Nỗ lực tối đa', en: 'Relentless Work Ethic' },
-      },
-      {
-        label: { vi: 'Trọng tâm AI', en: 'AI Focus' },
-        value: { vi: 'RAG Thực chiến & Agents', en: 'Grounded RAG & Agents' },
-      },
-    ],
   },
   {
     id: 'photo-motion',
@@ -182,27 +153,17 @@ export const PERSONAL_PHOTOS: PersonalPhoto[] = [
       en: 'End-to-End Ownership from AI Core to Cloud DevOps',
     },
     aiObservation: {
-      vi: 'AI nhận diện: Nhịp chuyển động liên tục thể hiện vai trò dẫn dắt 4 mảng Team Lead, AI, BE & DevOps.',
-      en: 'AI Vision Lock: Forward motion aligns with full-cycle ownership across Lead, AI, Backend & DevOps.',
+      vi: '03 / 04 · Trực tiếp dẫn dắt cả 4 mảng trên TRADE RAG, RagDraftingAI & DANASEA.',
+      en: '03 / 04 · Full-cycle execution across TRADE RAG, RagDraftingAI & DANASEA.',
     },
     narrative: {
-      vi: 'Trên tất cả dự án từ TRADE RAG, RagDraftingAI đến DANASEA · PBL6, tôi trực tiếp giữ cả 4 vai trò: Team Lead định hướng, AI Engineer xây dựng RAG/Agents, Backend FastAPI/Spring Boot và DevOps Docker/GCP.',
-      en: 'Across TRADE RAG, RagDraftingAI, and DANASEA · PBL6, I take full ownership as Team Lead, AI Engineer designing RAG & Agents, Backend API architect, and DevOps delivery lead.',
+      vi: 'Trên tất cả dự án tiêu biểu, tôi đảm nhận trọn vẹn 4 vai trò: Team Lead định hướng kiến trúc, AI Engineer xây dựng RAG/Agents, Backend FastAPI/Spring Boot và DevOps triển khai Docker/GCP.',
+      en: 'Across all flagship projects, I operate end-to-end as Team Lead, AI Engineer building RAG & Agents, Backend architect on FastAPI/Spring Boot, and DevOps delivery engineer.',
     },
     caption: {
-      vi: 'Luôn tiến về phía trước giữa nhịp đổi mới liên tục, đảm nhận trọn vẹn từ AI đến hạ tầng.',
-      en: 'Moving with purpose through rapid technological shifts, owning delivery from AI core to DevOps.',
+      vi: 'Luôn tiến về phía trước giữa nhịp đổi mới liên tục, gắn kết mô hình AI với hạ tầng thực tế.',
+      en: 'Connecting intelligent RAG pipelines cleanly with resilient cloud infrastructure.',
     },
-    highlights: [
-      {
-        label: { vi: '4 Vai trò Trọn gói', en: 'Full-Cycle Roles' },
-        value: { vi: 'Team Lead · AI · BE · DevOps', en: 'Team Lead · AI · BE · DevOps' },
-      },
-      {
-        label: { vi: 'Dự án Tiêu biểu', en: 'Flagship Systems' },
-        value: { vi: 'TRADE RAG · RagDraft · DANASEA', en: 'TRADE RAG · RagDraft · DANASEA' },
-      },
-    ],
   },
   {
     id: 'photo-horizon',
@@ -211,31 +172,21 @@ export const PERSONAL_PHOTOS: PersonalPhoto[] = [
     objectPosition: 'object-[54%_24%]',
     tag: { vi: 'TOEIC 865 · CỘT MỐC 2027', en: 'TOEIC 865 · CLASS OF 2027' },
     headline: {
-      vi: 'Sẵn sàng Vươn ra Toàn cầu với Cột mốc 2027',
-      en: 'Built for Global Impact Toward Graduation 2027',
+      vi: 'Sẵn sàng Vươn ra Toàn cầu với Cột mốc Kỹ sư 2027',
+      en: 'Ready for Global Engineering Impact Toward 2027',
     },
     aiObservation: {
-      vi: 'AI phân tích: Điểm nhìn hướng lên tháp sáng — biểu trưng cho khát vọng chinh phục tiêu chuẩn quốc tế.',
-      en: 'AI Vision Lock: Upward vantage point toward illuminated tower reflecting global engineering readiness.',
+      vi: '04 / 04 · Tiếng Việt Bản ngữ & Tiếng Anh CEFR C1 (TOEIC 865/990).',
+      en: '04 / 04 · Native Vietnamese & CEFR C1 English (TOEIC 865/990).',
     },
     narrative: {
-      vi: 'Với năng lực Tiếng Việt bản ngữ và Tiếng Anh chuyên môn CEFR C1 (TOEIC 865/990), tôi sẵn sàng cộng tác trong các đội ngũ kỹ thuật quốc tế và tạo ra những hệ thống AI mang lại giá trị thực.',
-      en: 'Fluent in native Vietnamese and CEFR C1 professional English (TOEIC 865/990), I am ready to collaborate globally and build high-impact AI software by 2027 and beyond.',
+      vi: 'Với Tiếng Việt bản ngữ và Tiếng Anh chuyên môn trình độ CEFR C1 (TOEIC 865/990), tôi sẵn sàng cộng tác trong các đội ngũ kỹ thuật quốc tế và kiến tạo những sản phẩm AI tạo giá trị thực.',
+      en: 'Fluent in native Vietnamese and CEFR C1 professional English (TOEIC 865/990), I am ready to collaborate globally and deliver impactful AI software toward 2027.',
     },
     caption: {
-      vi: 'Hướng tới cột mốc kỹ sư 2027 tại Bách khoa Đà Nẵng cùng khát vọng tạo sản phẩm có giá trị thật.',
-      en: 'Building toward 2027 graduation at DUT with a commitment to high-impact production software.',
+      vi: 'Hướng tới cột mốc tốt nghiệp 2027 tại Bách khoa Đà Nẵng cùng tiêu chuẩn kỹ thuật quốc tế.',
+      en: 'Building toward 2027 graduation at DUT with global engineering discipline.',
     },
-    highlights: [
-      {
-        label: { vi: 'Chứng chỉ Ngoại ngữ', en: 'Language Proficiency' },
-        value: { vi: 'CEFR C1 · TOEIC 865/990', en: 'CEFR C1 · TOEIC 865/990' },
-      },
-      {
-        label: { vi: 'Định hướng 2027', en: '2027 Trajectory' },
-        value: { vi: 'Global AI & Systems Lead', en: 'Global AI & Systems Lead' },
-      },
-    ],
   },
 ];
 
@@ -348,17 +299,11 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
     },
     tech: ['Python', 'ERPNext', 'RAG', 'FastAPI'],
     githubUrl: 'https://github.com/capkimkhanh2k5/TRADE_RAG',
-    centroid: [-3.2, 1.2, 0.5],
-    accent: 'gold',
     pipeline: [
       { stage: '01', label: { vi: 'Đồng bộ ERPNext', en: 'ERPNext Sync' }, detail: 'Live Records' },
       { stage: '02', label: { vi: 'Lập chỉ mục Vector', en: 'Semantic Index' }, detail: 'Smart Chunks' },
       { stage: '03', label: { vi: 'Truy xuất FastAPI', en: 'FastAPI Engine' }, detail: 'Top-K Context' },
       { stage: '04', label: { vi: 'Trả lời Chứng từ', en: 'Grounded Answer' }, detail: 'Verified Trade' },
-    ],
-    metrics: [
-      { label: { vi: 'Vai trò', en: 'Roles' }, value: 'Lead · AI · BE · DevOps' },
-      { label: { vi: 'Lĩnh vực', en: 'Domain' }, value: 'Supply Chain AI' },
     ],
   },
   {
@@ -381,17 +326,11 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
     },
     tech: ['Python', 'RAG', 'AI Agent', 'FastAPI'],
     githubUrl: 'https://github.com/capkimkhanh2k5/RagDraftingAI',
-    centroid: [3.2, 1.4, -0.4],
-    accent: 'champagne',
     pipeline: [
       { stage: '01', label: { vi: 'Yêu cầu Pháp lý', en: 'Legal Brief' }, detail: 'Prompt Spec' },
       { stage: '02', label: { vi: 'Truy xuất Điều khoản', en: 'Clause RAG' }, detail: 'Law Lookup' },
       { stage: '03', label: { vi: 'Agent Soạn thảo', en: 'Drafting Agent' }, detail: 'Multi-Step' },
       { stage: '04', label: { vi: 'Văn bản Chuẩn hóa', en: 'Formatted Doc' }, detail: 'Standard Spec' },
-    ],
-    metrics: [
-      { label: { vi: 'Vai trò', en: 'Roles' }, value: 'Lead · AI · BE · DevOps' },
-      { label: { vi: 'Backend', en: 'Backend' }, value: 'FastAPI Async' },
     ],
   },
   {
@@ -414,17 +353,11 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
     },
     tech: ['Java', 'Spring Boot', 'React', 'MySQL', 'AI Agent'],
     githubUrl: 'https://github.com/capkimkhanh2k5/PBL6_HTTT',
-    centroid: [0.1, 1.8, 1.9],
-    accent: 'gold',
     pipeline: [
       { stage: '01', label: { vi: 'Hành trình Du khách', en: 'Traveler Intent' }, detail: 'React UI' },
       { stage: '02', label: { vi: 'Trợ lý AI Agent', en: 'AI Concierge' }, detail: 'Smart Guide' },
       { stage: '03', label: { vi: 'Lõi Spring Boot', en: 'Clean Core' }, detail: 'Java Domain' },
       { stage: '04', label: { vi: 'Đặt chỗ MySQL', en: 'Booking DB' }, detail: 'ACID Safe' },
-    ],
-    metrics: [
-      { label: { vi: 'Vai trò', en: 'Roles' }, value: 'Lead · AI · BE · DevOps' },
-      { label: { vi: 'Địa điểm', en: 'Region' }, value: 'Da Nang · PBL6' },
     ],
   },
 ];

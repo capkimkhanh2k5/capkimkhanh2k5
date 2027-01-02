@@ -57,8 +57,8 @@ export function AiSpotlightAndContactSection({ lang }: AiSpotlightAndContactSect
 
             <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-[#666057]">
               {lang === 'vi'
-                ? 'Sinh năm 2005 · Quê quán Thành cổ Quảng Trị · AI Engineer tại Trường Đại học Bách khoa Đà Nẵng (dự kiến tốt nghiệp 2027). Kết nối trực tiếp qua Email, GitHub hoặc Facebook.'
-                : 'Born 2005 · From Quang Tri Citadel · AI Engineer at DUT Da Nang (graduating 2027). Reach out directly via Email, GitHub, or Facebook.'}
+                ? 'Sinh năm 2005 · Quê quán Quảng Trị · Software & AI Engineer tại Trường Đại học Bách khoa Đà Nẵng (dự kiến tốt nghiệp 2027). Kết nối trực tiếp qua Email, GitHub hoặc Facebook.'
+                : 'Born 2005 · From Quang Tri, Vietnam · Software & AI Engineer at DUT Da Nang (graduating 2027). Reach out directly via Email, GitHub, or Facebook.'}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">

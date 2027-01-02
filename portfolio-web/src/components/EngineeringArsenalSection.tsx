@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react';
 import { useState } from 'react';
-import { ArrowRight, Minus, Plus } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import {
   EXPERTISE_PILLARS,
   Language,
@@ -61,7 +61,6 @@ export function EngineeringArsenalSection({ lang }: EngineeringArsenalSectionPro
       id="arsenal"
       className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 lg:px-12 lg:py-28"
     >
-      {/* Clean Stacked Header */}
       <div className="max-w-2xl">
         <p className="font-mono text-[11px] font-bold tracking-[0.18em] uppercase text-[#976B1B]">
           {lang === 'vi' ? 'NĂNG LỰC KIẾN TRÚC HỆ THỐNG' : 'SYSTEMS ARCHITECTURE MATRIX'}
@@ -85,7 +84,7 @@ export function EngineeringArsenalSection({ lang }: EngineeringArsenalSectionPro
         </h2>
       </div>
 
-      {/* Linear / Dennis Snellenberg Open Hairline Capability Accordion Rows */}
+      {/* Hover-Driven Linear / Dennis Snellenberg Open Hairline Rows (zero +/- click clutter) */}
       <div className="mt-12 divide-y divide-[#E6DFCE] border-y border-[#E6DFCE]">
         {EXPERTISE_PILLARS.map((pillar, idx) => {
           const isOpen = idx === activePillarIdx;
@@ -93,6 +92,7 @@ export function EngineeringArsenalSection({ lang }: EngineeringArsenalSectionPro
             <div
               key={pillar.id}
               onMouseEnter={() => setActivePillarIdx(idx)}
+              onFocus={() => setActivePillarIdx(idx)}
               className={`hairline-row px-2 transition-colors sm:px-5 ${
                 isOpen
                   ? 'bg-gradient-to-r from-[#FFFDF9] via-[#F7EFE0]/70 to-transparent'
@@ -115,27 +115,11 @@ export function EngineeringArsenalSection({ lang }: EngineeringArsenalSectionPro
                   </h3>
                 </div>
 
-                <div className="flex shrink-0 items-center gap-4">
-                  <span className="hidden font-mono text-[11px] font-bold tracking-wider uppercase text-[#976B1B] md:inline">
-                    {pillar.roleTag[lang]}
-                  </span>
-                  <span
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
-                      isOpen
-                        ? 'border-[#C79738] bg-[#F7EED8] text-[#1C1A17]'
-                        : 'border-[#E6DFCE] bg-[#FFFDF9] text-[#666057]'
-                    }`}
-                  >
-                    {isOpen ? (
-                      <Minus className="h-4 w-4" aria-hidden="true" />
-                    ) : (
-                      <Plus className="h-4 w-4" aria-hidden="true" />
-                    )}
-                  </span>
-                </div>
+                <span className="hidden font-mono text-[11px] font-bold tracking-wider uppercase text-[#976B1B] md:inline">
+                  {pillar.roleTag[lang]}
+                </span>
               </button>
 
-              {/* Smooth CSS Grid Expandable Blueprint */}
               <div
                 className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   isOpen ? 'grid-rows-[1fr] opacity-100 pb-7' : 'grid-rows-[0fr] opacity-0'
@@ -153,7 +137,6 @@ export function EngineeringArsenalSection({ lang }: EngineeringArsenalSectionPro
                       </div>
                     </div>
 
-                    {/* Fine-Line Porcelain & 24K Gold 4-Node Topology Diagram */}
                     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:col-span-7 xl:grid-cols-4">
                       {pillar.topologyNodes.map((node, nIdx) => (
                         <div
@@ -183,13 +166,13 @@ export function EngineeringArsenalSection({ lang }: EngineeringArsenalSectionPro
         })}
       </div>
 
-      {/* 3-Column Open Architectural Tech Matrix (Hover highlights flagship project trace) */}
+      {/* 3-Column Core Tech Matrix */}
       <div className="mt-14">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div className="font-mono text-xs font-bold tracking-[0.14em] uppercase text-[#976B1B]">
             {lang === 'vi'
-              ? 'BẢN ĐỒ CÔNG NGHỆ CỐT LÕI (RÊ CHUỘT ĐỂ XEM DỰ ÁN ÁP DỤNG)'
-              : 'CORE TECHNICAL STACK (HOVER TO TRACE PRODUCTION PROJECTS)'}
+              ? 'BẢN ĐỒ CÔNG NGHỆ CỐT LÕI (LƯỚT TRỎ ĐỂ XEM DỰ ÁN ÁP DỤNG)'
+              : 'CORE TECHNICAL STACK (GLIDE CURSOR TO TRACE PROJECTS)'}
           </div>
 
           <div className="min-h-8 text-xs font-bold text-[#1C1A17]">

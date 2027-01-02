@@ -1,27 +1,14 @@
 import { useEffect, useState } from 'react';
 import Lenis from 'lenis';
-import gsap from 'gsap';
 import { AboutExpertiseSection } from './components/AboutExpertiseSection';
 import { AiSpotlightAndContactSection } from './components/AiSpotlightAndContactSection';
 import { EngineeringArsenalSection } from './components/EngineeringArsenalSection';
 import { HeroStudioSection } from './components/HeroStudioSection';
-import { LiveRagPipelineSection } from './components/LiveRagPipelineSection';
 import { ShowcaseProjectsSection } from './components/ShowcaseProjectsSection';
 import { StudioNavbar } from './components/StudioNavbar';
 import { Language } from './data/profileData';
 import { spatialStore } from './lib/spatialStore';
 import { StudioSceneCanvas } from './three/StudioSceneCanvas';
-
-function computeViewportCoverage(id: string): number {
-  const el = document.getElementById(id);
-  if (!el) return 0;
-  const rect = el.getBoundingClientRect();
-  const vh = window.innerHeight || 1;
-  const visible = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
-  const coverage = visible / Math.min(vh, Math.max(1, rect.height));
-  const t = Math.max(0, Math.min(1, (coverage - 0.18) / 0.48));
-  return t * t * (3 - 2 * t);
-}
 
 export function App() {
   const [lang, setLang] = useState<Language>('vi');
@@ -35,36 +22,28 @@ export function App() {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     spatialStore.reducedMotion = prefersReduced;
 
-    const updateScroll = () => {
-      const maxScroll = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-      spatialStore.setScrollProgress(window.scrollY / maxScroll);
-
-      const lensW = computeViewportCoverage('about');
-      const latticeW = computeViewportCoverage('rag-engine') * (1 - lensW);
-      const projectsW = computeViewportCoverage('projects') * (1 - latticeW) * (1 - lensW);
-      const arsenalW = computeViewportCoverage('arsenal');
-      const rawHero = window.scrollY < 140 ? 1 : computeViewportCoverage('top');
-      const heroW = rawHero * (1 - lensW) * (1 - latticeW) * (1 - projectsW) * (1 - arsenalW);
-
-      spatialStore.setStageWeights(heroW, lensW, latticeW, projectsW);
+    // Monotonic Hero sphere visibility — reaches 0 smoothly well before #about enters the upper half
+    const updateHeroFade = () => {
+      const vh = window.innerHeight || 1;
+      const fadeDistance = Math.max(200, vh * 0.42);
+      const raw = Math.max(0, Math.min(1, 1 - window.scrollY / fadeDistance));
+      const eased = raw * raw * (3 - 2 * raw);
+      spatialStore.setHeroVisibility(eased);
     };
 
-    updateScroll();
-    window.addEventListener('resize', updateScroll, { passive: true });
+    updateHeroFade();
+    window.addEventListener('resize', updateHeroFade, { passive: true });
 
     let lenis: Lenis | null = null;
     let rafId = 0;
 
     if (!prefersReduced) {
       lenis = new Lenis({
-        duration: 1.15,
+        duration: 1.1,
         smoothWheel: true,
       });
 
-      lenis.on('scroll', updateScroll);
+      lenis.on('scroll', updateHeroFade);
 
       const raf = (time: number) => {
         lenis?.raf(time);
@@ -72,28 +51,14 @@ export function App() {
       };
       rafId = window.requestAnimationFrame(raf);
     } else {
-      window.addEventListener('scroll', updateScroll, { passive: true });
+      window.addEventListener('scroll', updateHeroFade, { passive: true });
     }
 
-    const ctx = gsap.context(() => {
-      if (!prefersReduced) {
-        gsap.from('main > section, main > div > section', {
-          opacity: 0,
-          y: 18,
-          duration: 0.65,
-          stagger: 0.07,
-          ease: 'power2.out',
-          clearProps: 'transform',
-        });
-      }
-    });
-
     return () => {
-      ctx.revert();
       if (rafId) window.cancelAnimationFrame(rafId);
       lenis?.destroy();
-      window.removeEventListener('scroll', updateScroll);
-      window.removeEventListener('resize', updateScroll);
+      window.removeEventListener('scroll', updateHeroFade);
+      window.removeEventListener('resize', updateHeroFade);
     };
   }, []);
 
@@ -117,7 +82,6 @@ export function App() {
         <HeroStudioSection lang={lang} />
         <AboutExpertiseSection lang={lang} />
         <EngineeringArsenalSection lang={lang} />
-        <LiveRagPipelineSection lang={lang} />
         <ShowcaseProjectsSection
           lang={lang}
           activeIndex={activeProjectIndex}

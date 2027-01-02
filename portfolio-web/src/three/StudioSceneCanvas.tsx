@@ -2,7 +2,6 @@ import { Component, ReactNode, useEffect, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Environment, Lightformer, PerformanceMonitor, Sparkles } from '@react-three/drei';
 import { spatialStore } from '../lib/spatialStore';
-import { SpatialProjectMonolith } from './SpatialProjectMonolith';
 import { UnifiedOpticalNeuralCore } from './UnifiedOpticalNeuralCore';
 
 interface ErrorBoundaryState {
@@ -121,7 +120,6 @@ export function StudioSceneCanvas() {
           <directionalLight position={[-6, -2, 4]} intensity={0.95} color="#F2D078" />
           <pointLight position={[2.5, 2.2, 3.8]} intensity={1.4} color="#FFE49C" />
 
-          {/* Studio Lightformers give 24K metallic gold rich warm specular reflections */}
           <Environment resolution={256}>
             <group rotation={[-Math.PI / 3, 0, 0]}>
               <Lightformer
@@ -161,14 +159,13 @@ export function StudioSceneCanvas() {
           />
 
           <UnifiedOpticalNeuralCore />
-          <SpatialProjectMonolith />
 
           <Sparkles
-            count={36}
+            count={28}
             scale={[12, 8, 6]}
-            size={2.0}
-            speed={0.25}
-            opacity={0.35}
+            size={1.8}
+            speed={0.22}
+            opacity={0.32}
             color="#C79738"
           />
         </Canvas>
