@@ -175,6 +175,7 @@ export const EXPERTISE_PILLARS: ExpertisePillar[] = [
   },
 ];
 
+// Strictly ordered 3 flagship projects: 01 TRADE RAG -> 02 RagDraftingAI -> 03 DANASEA · PBL6
 export const PROJECT_CLUSTERS: ProjectCluster[] = [
   {
     id: 'trade-rag',
@@ -273,72 +274,6 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
     metrics: [
       { label: { vi: 'Vai trò', en: 'Roles' }, value: 'Lead · AI · BE · DevOps' },
       { label: { vi: 'Địa điểm', en: 'Region' }, value: 'Da Nang · PBL6' },
-    ],
-  },
-  {
-    id: 'jobio',
-    code: '04',
-    name: 'JOBIO',
-    image: './images/project-jobio.png',
-    roleBadge: 'Team Lead · AI Engineer · BE · DevOps',
-    category: {
-      vi: 'Nền tảng Tuyển dụng & Theo dõi Ứng viên',
-      en: 'Intelligent Recruitment & ATS Platform',
-    },
-    summary: {
-      vi: 'Hệ thống tuyển dụng thông minh và quản trị quy trình ứng viên xây dựng với Python/Django, React và PostgreSQL.',
-      en: 'An intelligent recruitment and candidate tracking platform powered by Python/Django, React, and PostgreSQL.',
-    },
-    architectureNote: {
-      vi: 'Phụ trách Team Lead, kiến trúc Django/PostgreSQL, tích hợp luồng sàng lọc thông minh và vận hành triển khai hệ thống.',
-      en: 'Directed team delivery across Django/PostgreSQL backend, intelligent candidate matching logic, and DevOps setup.',
-    },
-    tech: ['Python', 'Django', 'React', 'PostgreSQL'],
-    githubUrl: 'https://github.com/capkimkhanh2k5/JOBIO',
-    centroid: [-2.4, -1.3, -1.2],
-    accent: 'champagne',
-    pipeline: [
-      { stage: '01', label: { vi: 'Hồ sơ Ứng viên', en: 'Candidate CV' }, detail: 'Structured Profile' },
-      { stage: '02', label: { vi: 'Động cơ Django', en: 'Django Core' }, detail: 'Smart Matching' },
-      { stage: '03', label: { vi: 'Lưu trữ PostgreSQL', en: 'PostgreSQL' }, detail: 'Fast Query' },
-      { stage: '04', label: { vi: 'Giao diện Tuyển dụng', en: 'Recruiter UI' }, detail: 'React App' },
-    ],
-    metrics: [
-      { label: { vi: 'Vai trò', en: 'Roles' }, value: 'Lead · AI · BE · DevOps' },
-      { label: { vi: 'Cơ sở dữ liệu', en: 'Database' }, value: 'PostgreSQL' },
-    ],
-  },
-  {
-    id: 'lap3t',
-    code: '05',
-    name: 'Lap3T E-Commerce',
-    image: './images/project-lap3t.png',
-    roleBadge: 'Team Lead · AI Engineer · BE · DevOps',
-    category: {
-      vi: 'Thương mại điện tử Bán lẻ Laptop',
-      en: 'Laptop Retail & Order Engine',
-    },
-    summary: {
-      vi: 'Nền tảng thương mại điện tử chuyên biệt cho bán lẻ laptop với quy trình xử lý đơn hàng và đồng bộ tồn kho chặt chẽ.',
-      en: 'A specialized laptop retail e-commerce system featuring transactional order workflows and real-time inventory control.',
-    },
-    architectureNote: {
-      vi: 'Dẫn dắt nhóm và thiết kế luồng xử lý đơn hàng, đồng bộ tồn kho MySQL và vận hành hệ thống thương mại điện tử hoàn chỉnh.',
-      en: 'Led engineering execution for transactional order state machines, SKU inventory synchronization, and deployment.',
-    },
-    tech: ['Java', 'Spring Boot', 'MySQL', 'Bootstrap'],
-    githubUrl: 'https://github.com/capkimkhanh2k5?tab=repositories',
-    centroid: [2.6, -1.4, 1.1],
-    accent: 'gold',
-    pipeline: [
-      { stage: '01', label: { vi: 'Tìm kiếm Cấu hình', en: 'SKU Search' }, detail: 'Hardware Filter' },
-      { stage: '02', label: { vi: 'Kiểm soát Tồn kho', en: 'Stock Guard' }, detail: 'Inventory Sync' },
-      { stage: '03', label: { vi: 'Xử lý Đơn Spring', en: 'Order Core' }, detail: 'State Machine' },
-      { stage: '04', label: { vi: 'Sổ cái MySQL', en: 'MySQL DB' }, detail: 'Order Ledger' },
-    ],
-    metrics: [
-      { label: { vi: 'Vai trò', en: 'Roles' }, value: 'Lead · AI · BE · DevOps' },
-      { label: { vi: 'Nghiệp vụ', en: 'Workflow' }, value: 'Order & Stock' },
     ],
   },
 ];

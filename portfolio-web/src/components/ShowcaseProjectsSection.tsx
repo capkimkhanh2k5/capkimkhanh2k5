@@ -35,19 +35,19 @@ export function ShowcaseProjectsSection({
     >
       <div className="mb-10 max-w-2xl">
         <p className="font-display-title text-xs font-bold tracking-[0.16em] uppercase text-[#976B1B]">
-          {lang === 'vi' ? 'BỘ SƯU TẬP DỰ ÁN NỔI BẬT' : 'SELECTED PRODUCTION WORKS'}
+          {lang === 'vi' ? 'BỘ SƯU TẬP 3 DỰ ÁN TRỌNG TÂM' : 'SELECTED FLAGSHIP WORKS'}
         </p>
         <h2 className="section-headline mt-3 font-bold text-[#1C1A17]">
           {lang === 'vi' ? (
             <>
-              5 Hệ thống Thực tế trên{' '}
+              3 Hệ thống AI Thực tế trên{' '}
               <span className="font-serif-accent gold-gradient-text font-normal">
                 Không gian 3D
               </span>
             </>
           ) : (
             <>
-              5 Flagship Systems in{' '}
+              3 Flagship AI Systems in{' '}
               <span className="font-serif-accent gold-gradient-text font-normal">
                 3D Gallery
               </span>
@@ -56,14 +56,14 @@ export function ShowcaseProjectsSection({
         </h2>
         <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-[#666057]">
           {lang === 'vi'
-            ? 'Ở tất cả 5 dự án dưới đây, tôi đảm nhận trọn vẹn Team Lead, AI Engineer, Backend và DevOps. Chọn từng dự án để xoay khung vàng 3D.'
-            : 'Across all 5 flagship projects below, I served as Team Lead, AI Engineer, Backend, and DevOps. Select any card to spin the 3D gold monolith.'}
+            ? 'Xếp theo thứ tự trọng tâm: TRADE RAG → RagDraftingAI → DANASEA · PBL6. Ở cả 3 hệ thống, tôi đảm nhận trọn vẹn Team Lead, AI Engineer, Backend và DevOps.'
+            : 'Ordered by flagship priority: TRADE RAG → RagDraftingAI → DANASEA · PBL6. Across all 3 systems, I owned Team Lead, AI Engineer, Backend, and DevOps.'}
         </p>
       </div>
 
-      {/* Interactive 5-Project Image Filmstrip */}
+      {/* Balanced 3-Project Image Strip: TRADE RAG -> RagDraftingAI -> DANASEA */}
       <div
-        className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+        className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3"
         role="tablist"
         aria-label="Project showcase gallery"
       >
@@ -77,7 +77,7 @@ export function ShowcaseProjectsSection({
               aria-selected={isSelected}
               onClick={() => handleSelect(idx)}
               onKeyDown={(ev) => handleKeySelect(ev, idx)}
-              className={`group flex min-h-11 flex-col overflow-hidden rounded-2xl border p-2 text-left transition-all duration-200 ${
+              className={`group flex min-h-11 flex-col overflow-hidden rounded-2xl border p-2.5 text-left transition-all duration-200 ${
                 isSelected
                   ? 'border-[#C79738] bg-[#FFFDF8] shadow-[0_14px_30px_-10px_hsl(40_56%_45%_/_0.32)]'
                   : 'border-[#E6DFCE] bg-[#F4F1EA]/70 hover:border-[#C79738]/70 hover:bg-[#FFFDF8]'
@@ -91,11 +91,11 @@ export function ShowcaseProjectsSection({
                   loading="lazy"
                 />
               </div>
-              <div className="mt-2.5 px-1 pb-1">
+              <div className="mt-3 px-1 pb-1">
                 <span className="block text-[11px] font-bold tracking-wider uppercase text-[#976B1B]">
-                  {proj.code}
+                  {proj.code} · {proj.category[lang]}
                 </span>
-                <span className="mt-0.5 block truncate font-display-title text-sm font-bold text-[#1C1A17]">
+                <span className="mt-0.5 block truncate font-display-title text-base font-bold text-[#1C1A17]">
                   {proj.name}
                 </span>
               </div>

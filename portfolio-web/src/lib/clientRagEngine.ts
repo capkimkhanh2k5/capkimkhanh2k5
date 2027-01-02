@@ -39,15 +39,14 @@ const CONCEPT_GROUPS: string[][] = [
   ['draft', 'ragdraftingai', 'legal', 'contract', 'document', 'phap', 'ly', 'soan', 'thao', 'van', 'ban', 'quy', 'chuan'],
   ['agent', 'autonomous', 'workflow', 'orchestration', 'tac', 'tu', 'hanh', 'reasoning', 'assistant'],
   ['danasea', 'pbl6', 'tourism', 'marine', 'booking', 'du', 'lich', 'bien', 'da', 'nang', 'clean', 'architecture'],
-  ['jobio', 'recruitment', 'talent', 'ats', 'candidate', 'tuyen', 'dung', 'ung', 'vien', 'django'],
-  ['lap3t', 'ecommerce', 'laptop', 'retail', 'order', 'inventory', 'ban', 'le', 'don', 'hang', 'ton', 'kho'],
   ['fastapi', 'python', 'pytorch', 'tensorflow', 'ml', 'ai', 'model', 'llm', 'team', 'lead'],
   ['java', 'spring', 'boot', 'mysql', 'postgresql', 'postgres', 'mongodb', 'redis', 'database', 'sql'],
   ['react', 'nextjs', 'typescript', 'three', 'webgl', 'frontend', 'ui', '3d'],
   ['docker', 'gcp', 'cloud', 'firebase', 'nginx', 'github', 'actions', 'linux', 'devops', 'infra'],
   ['dut', 'bach', 'khoa', 'university', 'education', 'hoc', 'van', 'truong', '2005', '2027', 'tot', 'nghiep'],
   ['english', 'toeic', '865', 'cefr', 'c1', 'vietnamese', 'language', 'ngoai', 'ngu', 'tieng', 'anh'],
-  ['quang', 'tri', 'thanh', 'co', 'que', 'huong', 'hometown', 'citadel', 'motto', 'khau', 'hieu', 'hard'],
+  ['quang', 'tri', 'thanh', 'co', 'que', 'huong', 'hometown', 'citadel', 'hoa', 'dang', 'vauban'],
+  ['motto', 'khau', 'hieu', 'hard', 'succeed', 'work'],
   ['contact', 'email', 'facebook', 'capkhanhs', 'gmail', 'github', 'lien', 'he', 'tuyen', 'capkimkhanh'],
 ];
 
@@ -104,42 +103,6 @@ const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
     content: {
       vi: 'Giữ vai trò Team Lead, AI Engineer, Backend và DevOps xây dựng nền tảng du lịch biển Đà Nẵng theo Clean Architecture với Java Spring Boot, React, MySQL và AI Agent.',
       en: 'Led the team across AI, Backend, and DevOps to build a Clean-Architecture Da Nang marine tourism platform on Java Spring Boot, React, MySQL, and AI Agent.',
-    },
-  },
-  {
-    id: 'chunk-jobio',
-    projectIndex: 3,
-    clusterId: 'jobio',
-    clusterLabel: 'JOBIO',
-    image: PROJECT_CLUSTERS[3]!.image,
-    sourceName: 'github.com/capkimkhanh2k5/JOBIO',
-    sourceUrl: 'https://github.com/capkimkhanh2k5/JOBIO',
-    keywords: ['jobio', 'django', 'postgresql', 'react', 'recruitment', 'talent', 'tuyen dung', 'ung vien'],
-    title: {
-      vi: 'JOBIO — Hệ thống Tuyển dụng & Quản trị Ứng viên',
-      en: 'JOBIO — Intelligent Recruitment & Talent Platform',
-    },
-    content: {
-      vi: 'Team Lead kiêm AI Engineer, Backend & DevOps phát triển nền tảng tuyển dụng và theo dõi hồ sơ ứng viên trên Python/Django, React và PostgreSQL.',
-      en: 'Led AI, Backend, and DevOps delivery for an intelligent recruitment and ATS platform built on Python/Django, React, and PostgreSQL.',
-    },
-  },
-  {
-    id: 'chunk-lap3t',
-    projectIndex: 4,
-    clusterId: 'lap3t',
-    clusterLabel: 'Lap3T E-Commerce',
-    image: PROJECT_CLUSTERS[4]!.image,
-    sourceName: 'github.com/capkimkhanh2k5',
-    sourceUrl: 'https://github.com/capkimkhanh2k5?tab=repositories',
-    keywords: ['lap3t', 'ecommerce', 'laptop', 'spring boot', 'java', 'mysql', 'inventory', 'ban le', 'ton kho'],
-    title: {
-      vi: 'Lap3T E-Commerce — Bán lẻ Laptop & Quản lý Tồn kho',
-      en: 'Lap3T E-Commerce — Laptop Retail & Order Engine',
-    },
-    content: {
-      vi: 'Đảm nhiệm Team Lead, Backend & DevOps cho hệ thống thương mại điện tử bán lẻ laptop với quy trình đơn hàng và kiểm soát tồn kho trên Spring Boot và MySQL.',
-      en: 'Led Backend and DevOps architecture for a laptop retail e-commerce platform with transactional order workflows on Java Spring Boot and MySQL.',
     },
   },
   {
@@ -309,17 +272,17 @@ export const QUICK_RAG_QUERIES: { id: string; query: { vi: string; en: string } 
     },
   },
   {
+    id: 'q-danasea',
+    query: {
+      vi: 'Kiến trúc Clean Architecture và AI Agent trong DANASEA PBL6?',
+      en: 'How is Clean Architecture combined with AI in DANASEA PBL6?',
+    },
+  },
+  {
     id: 'q-quang-tri',
     query: {
       vi: 'Quê hương Thành cổ Quảng Trị và phương châm làm việc của Khánh?',
       en: 'Tell me about his Quang Tri hometown and personal motto.',
-    },
-  },
-  {
-    id: 'q-roles-dut',
-    query: {
-      vi: 'Vai trò Team Lead, Backend, DevOps và dự kiến tốt nghiệp 2027?',
-      en: 'What are his roles across projects and DUT 2027 graduation?',
     },
   },
 ];

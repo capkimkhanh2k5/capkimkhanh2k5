@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react';
 import { useEffect, useState } from 'react';
-import { ArrowDownRight, Bot, Box, Move3d, Sparkles } from 'lucide-react';
+import { ArrowDownRight, Box, Move3d, Sparkles } from 'lucide-react';
 import { Language } from '../data/profileData';
 import { spatialStore } from '../lib/spatialStore';
 
@@ -21,21 +21,10 @@ export function HeroStudioSection({ lang }: HeroStudioSectionProps) {
     spatialStore.toggleDeconstruct();
   };
 
-  const handleRobotWave = () => {
-    spatialStore.triggerRobotWave();
-  };
-
   const handleExplodeKey = (ev: KeyboardEvent) => {
     if (ev.key === 'Enter' || ev.key === ' ') {
       ev.preventDefault();
       handleToggleExplode();
-    }
-  };
-
-  const handleWaveKey = (ev: KeyboardEvent) => {
-    if (ev.key === 'Enter' || ev.key === ' ') {
-      ev.preventDefault();
-      handleRobotWave();
     }
   };
 
@@ -44,7 +33,7 @@ export function HeroStudioSection({ lang }: HeroStudioSectionProps) {
       id="top"
       className="relative mx-auto flex min-h-[calc(100vh-76px)] max-w-7xl flex-col justify-center px-5 pt-28 pb-16 sm:px-8 md:pt-14 lg:px-12"
     >
-      {/* Left-focused editorial layout leaving the right half open for the 3D AI Companion Robot */}
+      {/* Left-focused editorial layout leaving the right half open for the 24K Gold & Crystal Sphere */}
       <div className="max-w-xl">
         <div className="inline-flex items-center gap-2 rounded-full border border-[#E6DFCE] bg-[#FFFDF8]/90 px-4 py-2 text-xs font-bold tracking-[0.12em] uppercase text-[#976B1B]">
           <Sparkles className="h-3.5 w-3.5 text-[#C79738]" aria-hidden="true" />
@@ -80,28 +69,18 @@ export function HeroStudioSection({ lang }: HeroStudioSectionProps) {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <a href="#rag-engine" className="btn-primary gap-2 text-sm">
-            <span>{lang === 'vi' ? 'Xem Luồng RAG 3D' : 'Explore Live 3D RAG'}</span>
+          <a href="#ai-sentinel" className="btn-primary gap-2 text-sm">
+            <span>{lang === 'vi' ? 'Đánh thức Trợ lý AI 3D' : 'Awaken 3D AI Sentinel'}</span>
             <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
           </a>
 
-          <a href="#about" className="btn-secondary text-sm">
-            {lang === 'vi' ? 'Giới thiệu Bản thân' : 'About Me'}
+          <a href="#projects" className="btn-secondary text-sm">
+            {lang === 'vi' ? 'Xem 3 Dự án Trọng tâm' : 'View 3 Flagship Projects'}
           </a>
         </div>
 
-        {/* Direct 3D AI Robot Interactive Controls */}
-        <div className="mt-9 flex flex-wrap items-center gap-2.5 rounded-2xl border border-[#E6DFCE] bg-[#FFFDF8]/88 p-2.5 shadow-sm backdrop-blur-md">
-          <button
-            type="button"
-            onClick={handleRobotWave}
-            onKeyDown={handleWaveKey}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-[#ECCB69] to-[#C79738] px-4 font-display-title text-xs font-bold tracking-wider uppercase text-[#1C1A17] transition-transform duration-150 hover:-translate-y-0.5"
-          >
-            <Bot className="h-4 w-4" aria-hidden="true" />
-            <span>{lang === 'vi' ? 'Robot Chào & Quét AI' : 'Wave & AI Scan'}</span>
-          </button>
-
+        {/* Direct 3D Crystal Sphere Interactive Controls */}
+        <div className="mt-9 inline-flex flex-wrap items-center gap-2.5 rounded-2xl border border-[#E6DFCE] bg-[#FFFDF8]/88 p-2.5 shadow-sm backdrop-blur-md">
           <button
             type="button"
             onClick={handleToggleExplode}
@@ -117,11 +96,11 @@ export function HeroStudioSection({ lang }: HeroStudioSectionProps) {
             <span>
               {isDeconstructed
                 ? lang === 'vi'
-                  ? 'Thu gọn Robot 3D'
-                  : 'Assemble 3D Robot'
+                  ? 'Thu gọn Quả cầu 3D'
+                  : 'Assemble 3D Sphere'
                 : lang === 'vi'
-                  ? 'Bóc tách Robot 3D'
-                  : 'Deconstruct 3D Robot'}
+                  ? 'Bóc tách Quả cầu 3D'
+                  : 'Deconstruct 3D Sphere'}
             </span>
           </button>
 
@@ -129,8 +108,8 @@ export function HeroStudioSection({ lang }: HeroStudioSectionProps) {
             <Move3d className="h-4 w-4 text-[#976B1B]" aria-hidden="true" />
             <span>
               {lang === 'vi'
-                ? 'Di chuột để Robot nhìn theo & kéo để xoay 360°'
-                : 'Move cursor for eye-tracking · Drag to orbit 360°'}
+                ? 'Kéo để xoay 360° · Cuộn xuống gặp Robot AI'
+                : 'Drag to orbit 360° · Scroll down for AI Sentinel'}
             </span>
           </span>
         </div>

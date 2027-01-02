@@ -1,12 +1,20 @@
+export type AiSentinelMode = 'perceive' | 'scan' | 'explode';
+
 type StateListener = () => void;
 
 class SpatialStore {
   scrollProgress = 0;
+  stageWeights = {
+    hero: 1,
+    sentinel: 0,
+    projects: 0,
+  };
   pointerNDC = { x: 0, y: 0 };
   dragRotation = { x: 0.08, y: -0.25 };
   dragVelocity = { x: 0, y: 0 };
   isDragging = false;
   isDeconstructed = false;
+  aiMode: AiSentinelMode = 'perceive';
   activeProjectIndex = 0;
   activePhotoIndex = 0;
   citadelViewIndex = 0;
@@ -21,13 +29,29 @@ class SpatialStore {
     this.scrollProgress = Math.min(1, Math.max(0, progress));
   }
 
+  setStageWeights(hero: number, sentinel: number, projects: number) {
+    this.stageWeights.hero = Math.min(1, Math.max(0, hero));
+    this.stageWeights.sentinel = Math.min(1, Math.max(0, sentinel));
+    this.stageWeights.projects = Math.min(1, Math.max(0, projects));
+  }
+
   toggleDeconstruct() {
     this.isDeconstructed = !this.isDeconstructed;
-    this.robotWaveTimestamp = performance.now();
+    this.ragPulseTimestamp = performance.now();
+    this.emit();
+  }
+
+  setAiMode(mode: AiSentinelMode) {
+    this.aiMode = mode;
+    if (mode === 'scan') {
+      this.robotWaveTimestamp = performance.now();
+      this.ragPulseTimestamp = performance.now();
+    }
     this.emit();
   }
 
   triggerRobotWave() {
+    this.aiMode = 'scan';
     this.robotWaveTimestamp = performance.now();
     this.ragPulseTimestamp = performance.now();
     this.emit();
@@ -42,7 +66,8 @@ class SpatialStore {
   }
 
   setActiveProjectIndex(index: number) {
-    this.activeProjectIndex = index;
+    const safeIdx = Math.max(0, Math.min(2, index));
+    this.activeProjectIndex = safeIdx;
     this.ragSurgeTimestamp = performance.now();
     this.ragPulseTimestamp = performance.now();
     this.emit();

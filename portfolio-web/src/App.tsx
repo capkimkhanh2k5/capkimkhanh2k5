@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { AboutExpertiseSection } from './components/AboutExpertiseSection';
+import { AiSentinelStageSection } from './components/AiSentinelStageSection';
 import { AiSpotlightAndContactSection } from './components/AiSpotlightAndContactSection';
 import { HeroStudioSection } from './components/HeroStudioSection';
 import { LiveRagPipelineSection } from './components/LiveRagPipelineSection';
@@ -11,6 +12,19 @@ import { StudioNavbar } from './components/StudioNavbar';
 import { Language } from './data/profileData';
 import { spatialStore } from './lib/spatialStore';
 import { StudioSceneCanvas } from './three/StudioSceneCanvas';
+
+function computeSectionFocus(id: string): number {
+  const el = document.getElementById(id);
+  if (!el) return 0;
+  const rect = el.getBoundingClientRect();
+  const vh = window.innerHeight || 1;
+  const center = rect.top + rect.height * 0.5;
+  const dist = Math.abs(center - vh * 0.5);
+  const maxSpan = vh * 0.65 + rect.height * 0.25;
+  const raw = Math.max(0, 1 - dist / maxSpan);
+  const sharpened = Math.max(0, (raw - 0.28) / 0.72);
+  return sharpened * sharpened * (3 - 2 * sharpened);
+}
 
 export function App() {
   const [lang, setLang] = useState<Language>('vi');
@@ -30,9 +44,19 @@ export function App() {
         document.documentElement.scrollHeight - window.innerHeight
       );
       spatialStore.setScrollProgress(window.scrollY / maxScroll);
+
+      // Pure DOM-measured stage weights prevent overlapping hero sculptures across viewports
+      const rawHero = window.scrollY < 160 ? 1 : computeSectionFocus('top');
+      const rawSentinel = computeSectionFocus('ai-sentinel');
+      const heroW = rawHero >= rawSentinel ? rawHero : 0;
+      const sentinelW = rawSentinel > rawHero ? rawSentinel : 0;
+      const projectsW = computeSectionFocus('projects');
+
+      spatialStore.setStageWeights(heroW, sentinelW, projectsW);
     };
 
     updateScroll();
+    window.addEventListener('resize', updateScroll, { passive: true });
 
     let lenis: Lenis | null = null;
     let rafId = 0;
@@ -72,6 +96,7 @@ export function App() {
       if (rafId) window.cancelAnimationFrame(rafId);
       lenis?.destroy();
       window.removeEventListener('scroll', updateScroll);
+      window.removeEventListener('resize', updateScroll);
     };
   }, []);
 
@@ -93,6 +118,7 @@ export function App() {
 
       <main id="main" className="relative z-10">
         <HeroStudioSection lang={lang} />
+        <AiSentinelStageSection lang={lang} />
         <AboutExpertiseSection lang={lang} />
         <QuangTriHeritageSection lang={lang} />
         <LiveRagPipelineSection lang={lang} />
