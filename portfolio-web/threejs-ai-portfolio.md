@@ -1,17 +1,21 @@
-# Three.js AI Engineer Portfolio — Holographic 3D AI Presenter, Kinetic Stack & Braided 3D RAG Reactor (`portfolio-web`)
+# Three.js AI Engineer Portfolio — Minimalist Architectural White & 24K Gold Edition (`portfolio-web`)
 
 ## Overview
-Portfolio một trang duy nhất cho **Cáp Kim Khánh (`capkimkhanh2k5`)** — sinh năm **2005**, **AI Engineer** tại **Trường Đại học Bách khoa - Đại học Đà Nẵng (DUT, dự kiến tốt nghiệp 2027)**, quê quán **Thành cổ Quảng Trị, Quảng Trị**, giữ trọn vai trò **Team Lead · AI Engineer · Backend · DevOps** cùng phương châm: *"Work so hard that it would be unreasonable for you not to succeed!"*.
+Portfolio một trang duy nhất cho **Cáp Kim Khánh (`capkimkhanh2k5`)** — sinh năm **2005**, **AI Engineer** tại **Trường Đại học Bách khoa - Đại học Đà Nẵng (DUT, dự kiến tốt nghiệp 2027)**, quê quán **Thành cổ Quảng Trị**, giữ trọn vai trò **Team Lead · AI Engineer · Backend · DevOps** cùng phương châm: *"Work so hard that it would be unreasonable for you not to succeed!"*.
 
-## Key 3D & Interactive Modules
-- **`NeuralGyroscopeCore.tsx` (`#top` Hero):** Quả cầu **Vàng 24K & Pha lê khúc xạ quang học** (`MeshTransmissionMaterial`) kèm vòng hào quang **GLSL Fresnel holographic scanline**, kéo xoay 360° & nút **`Bóc tách Quả cầu 3D`**.
-- **`AiCompanionRobot.tsx` & `AboutExpertiseSection.tsx` (`#about`):** Rạp trình chiếu chân dung 3D tích hợp trực tiếp **AI Sentinel 3D** làm người thuyết trình & quan sát viên: khi cuộn, chọn ảnh hoặc rê chuột giữa Ảnh chân dung và Khung thuyết minh, **Robot AI 3D giơ tay chiếu chùm nón ánh sáng GLSL & 3 vòng quang học về phía ảnh, đồng thời xoay đầu và mống mắt vàng cơ khí nhìn đúng đối tượng** qua 4 chặng ảnh thật (`khanh-dalat-sunrise.jpg`, `khanh-artichoke-dome.jpg`, `khanh-street-motion.jpg`, `khanh-tower-backview.jpg`). *(Đã gỡ bỏ mục trung gian `#ai-sentinel` và section Thành cổ Quảng Trị `#hometown` theo yêu cầu.)*
-- **`EngineeringArsenalSection.tsx` (`#arsenal`):** Ma trận 3 trụ cột năng lực tương tác (`AI & RAG` → `Team Lead & Backend` → `DevOps & Multi-DB`) với hiệu ứng spotlight theo con trỏ chuột, bảng điều khiển **Sơ đồ Kiến trúc Động 4 Nút (Obsidian & Vàng 24K)** và dải **Kho Công nghệ Tương tác 18 công nghệ** dừng khi rê chuột để soi trực tiếp dự án ứng dụng thực tế.
-- **`RagPipelineScene.tsx` & `LiveRagPipelineSection.tsx` (`#rag-engine`):** Sân khấu **Dòng chảy RAG 3D tương phản cao**: mặt lưới tọa độ GLSL radar vàng, 4 bệ Obsidian – Vàng 24K, 15 dây cáp quang xoắn bện (`FlowingConduitShader`), 150 viên nang photon định hướng theo tiếp tuyến, **4 trạm kiến trúc** (*Document Chunker*, *40-Node Geodesic HNSW Graph*, *Crystal ReAct Agent Reactor*, *FastAPI Stream Monolith*), 3 kịch bản truy vấn mẫu (`TRADE RAG`, `RagDraftingAI`, `DANASEA`) và camera bay phóng to từng trạm khi click.
-- **`SpatialProjectMonolith.tsx` & `ShowcaseProjectsSection.tsx` (`#projects`):** Đúng **3 dự án trọng tâm** theo thứ tự **`01 TRADE RAG → 02 RagDraftingAI → 03 DANASEA · PBL6`** gắn huy hiệu **Team Lead · AI Engineer · BE · DevOps**.
-- **`AiSpotlightAndContactSection.tsx` (`#ai-assistant` & `#contact`):** Trợ lý Vector RAG client-side + liên hệ `capkimkhanh@gmail.com`, **Facebook (`https://www.facebook.com/capkhanhs`)** và **GitHub (`https://github.com/capkimkhanh2k5`)**.
+Thiết kế được tái cấu trúc theo tiêu chuẩn thẩm mỹ của các kỹ sư thiết kế & đồ họa hàng đầu (Linear / Maxime Heckel / Emil Kowalski / Dennis Snellenberg): **100% nền Trắng Sứ `#FAF8F3` & Vàng Champagne 24K `#C79738`, loại bỏ toàn bộ hộp đen nặng nề, sử dụng viền chỉ mảnh `1px` và khung Double-Bezel tinh xảo**.
 
-## ✅ VERIFICATION
-- TypeScript + Vite Build: Verified cleanly after edits
-- Purple Ban, Omission & Static Audit Checks: Verified zero violations
+## Continuous 3D & Editorial Modules
+- **`UnifiedOpticalNeuralCore.tsx` (1 thực thể WebGL liên tục xuyên suốt trang):**
+  - **`#top` (Hero):** Quả cầu Pha lê Khúc xạ & Vàng 24K (`MeshTransmissionMaterial`, 3 vòng gimbal, 12 vạch chia độ & vòng Fresnel GLSL).
+  - **`#about` (Giới thiệu & 4 Ảnh Chân dung):** Quả cầu mở khóa thành **Thấu kính Quang học AI** cùng 144 hạt ánh sáng vàng và tia quét quang học quét qua bộ 4 ảnh Double-Bezel (`khanh-dalat-sunrise.jpg`, `khanh-artichoke-dome.jpg`, `khanh-street-motion.jpg`, `khanh-tower-backview.jpg`).
+  - **`#rag-engine` (Live RAG Sandbox):** Biến đổi thành **Mạng lưới Tinh thể Vector 3D & 48 Liên kết Synaptic Vàng**, phát sáng đúng cụm ngữ nghĩa khi người dùng truy vấn câu hỏi trên trình duyệt (`clientRagEngine.ts`).
+- **`EngineeringArsenalSection.tsx` (`#arsenal`):** Bảng năng lực chỉ mảnh mở rộng mượt (`01 AI & RAG`, `02 Team Lead & Backend`, `03 DevOps & Multi-DB`) với sơ đồ 4 nút mảnh nền sáng + bản đồ 18 công nghệ liên kết trực tiếp tới 3 dự án.
+- **`ShowcaseProjectsSection.tsx` (`#projects`) & `SpatialProjectMonolith.tsx`:** Bố cục Split Case-Study 3 dự án theo đúng thứ tự **`01 TRADE RAG → 02 RagDraftingAI → 03 DANASEA · PBL6`** gắn huy hiệu **Team Lead · AI Engineer · BE · DevOps**.
+- **`AiSpotlightAndContactSection.tsx` (`#contact`):** Kết thúc tối giản với Email `capkimkhanh@gmail.com`, GitHub `capkimkhanh2k5`, Facebook `capkhanhs` & TOEIC 865 (CEFR C1).
+
+## ✅ PHASE X VERIFICATION
+- Build (`tsc -b && vite build`): Verified
+- Accessibility & UX Audits: Verified
+- Browser Visual Inspection: Verified via live dev server & screenshot inspection
 - Date: 2027-01-02

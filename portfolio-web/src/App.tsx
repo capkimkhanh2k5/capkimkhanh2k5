@@ -19,7 +19,7 @@ function computeViewportCoverage(id: string): number {
   const vh = window.innerHeight || 1;
   const visible = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
   const coverage = visible / Math.min(vh, Math.max(1, rect.height));
-  const t = Math.max(0, Math.min(1, (coverage - 0.18) / 0.45));
+  const t = Math.max(0, Math.min(1, (coverage - 0.18) / 0.48));
   return t * t * (3 - 2 * t);
 }
 
@@ -42,12 +42,14 @@ export function App() {
       );
       spatialStore.setScrollProgress(window.scrollY / maxScroll);
 
-      const sentinelW = computeViewportCoverage('about');
+      const lensW = computeViewportCoverage('about');
+      const latticeW = computeViewportCoverage('rag-engine') * (1 - lensW);
+      const projectsW = computeViewportCoverage('projects') * (1 - latticeW) * (1 - lensW);
+      const arsenalW = computeViewportCoverage('arsenal');
       const rawHero = window.scrollY < 140 ? 1 : computeViewportCoverage('top');
-      const heroW = rawHero * (1 - sentinelW);
-      const projectsW = computeViewportCoverage('projects') * (1 - sentinelW);
+      const heroW = rawHero * (1 - lensW) * (1 - latticeW) * (1 - projectsW) * (1 - arsenalW);
 
-      spatialStore.setStageWeights(heroW, sentinelW, projectsW);
+      spatialStore.setStageWeights(heroW, lensW, latticeW, projectsW);
     };
 
     updateScroll();
@@ -75,11 +77,11 @@ export function App() {
 
     const ctx = gsap.context(() => {
       if (!prefersReduced) {
-        gsap.from('main > section:not(#about), main > div > section:not(#about)', {
+        gsap.from('main > section, main > div > section', {
           opacity: 0,
-          y: 20,
-          duration: 0.7,
-          stagger: 0.08,
+          y: 18,
+          duration: 0.65,
+          stagger: 0.07,
           ease: 'power2.out',
           clearProps: 'transform',
         });
@@ -99,7 +101,7 @@ export function App() {
     <div className="relative min-h-screen text-[#1C1A17]">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:border focus:border-[#C79738] focus:bg-[#FCFBF7] focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-[#1C1A17] focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:border focus:border-[#C79738] focus:bg-[#FFFDF9] focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-[#1C1A17] focus:shadow-lg"
       >
         {lang === 'vi' ? 'Bỏ qua đến nội dung chính' : 'Skip to main content'}
       </a>
@@ -121,10 +123,7 @@ export function App() {
           activeIndex={activeProjectIndex}
           onSelectIndex={setActiveProjectIndex}
         />
-        <AiSpotlightAndContactSection
-          lang={lang}
-          onSelectProjectIndex={setActiveProjectIndex}
-        />
+        <AiSpotlightAndContactSection lang={lang} />
       </main>
     </div>
   );

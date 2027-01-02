@@ -1,13 +1,11 @@
-export type AiSentinelMode = 'perceive' | 'scan' | 'explode';
-export type AiFocusZone = 'photo' | 'story';
-
 type StateListener = () => void;
 
 class SpatialStore {
   scrollProgress = 0;
   stageWeights = {
     hero: 1,
-    sentinel: 0,
+    lens: 0,
+    lattice: 0,
     projects: 0,
   };
   pointerNDC = { x: 0, y: 0 };
@@ -15,14 +13,11 @@ class SpatialStore {
   dragVelocity = { x: 0, y: 0 };
   isDragging = false;
   isDeconstructed = false;
-  aiMode: AiSentinelMode = 'perceive';
-  aiFocusZone: AiFocusZone = 'photo';
   activeProjectIndex = 0;
   activePhotoIndex = 0;
-  activeRagStage = -1;
+  activeVectorCluster = 0;
   photoSwitchTimestamp = 0;
   ragPulseTimestamp = 0;
-  robotWaveTimestamp = 0;
   ragSurgeTimestamp = 0;
   reducedMotion = false;
 
@@ -32,9 +27,10 @@ class SpatialStore {
     this.scrollProgress = Math.min(1, Math.max(0, progress));
   }
 
-  setStageWeights(hero: number, sentinel: number, projects: number) {
+  setStageWeights(hero: number, lens: number, lattice: number, projects: number) {
     this.stageWeights.hero = Math.min(1, Math.max(0, hero));
-    this.stageWeights.sentinel = Math.min(1, Math.max(0, sentinel));
+    this.stageWeights.lens = Math.min(1, Math.max(0, lens));
+    this.stageWeights.lattice = Math.min(1, Math.max(0, lattice));
     this.stageWeights.projects = Math.min(1, Math.max(0, projects));
   }
 
@@ -44,25 +40,21 @@ class SpatialStore {
     this.emit();
   }
 
-  setAiMode(mode: AiSentinelMode) {
-    this.aiMode = mode;
-    if (mode === 'scan') {
-      this.robotWaveTimestamp = performance.now();
-      this.ragPulseTimestamp = performance.now();
-    }
+  triggerOpticalScan(photoIdx: number) {
+    const safeIdx = Math.max(0, Math.min(3, photoIdx));
+    const now = performance.now();
+    this.activePhotoIndex = safeIdx;
+    this.photoSwitchTimestamp = now;
+    this.ragPulseTimestamp = now;
     this.emit();
   }
 
-  setAiFocusZone(zone: AiFocusZone) {
-    if (this.aiFocusZone === zone) return;
-    this.aiFocusZone = zone;
-    this.emit();
-  }
-
-  triggerRobotWave() {
-    this.aiMode = 'scan';
-    this.robotWaveTimestamp = performance.now();
-    this.ragPulseTimestamp = performance.now();
+  triggerVectorRetrieval(clusterIdx: number) {
+    const safeIdx = Math.max(0, Math.min(2, clusterIdx));
+    const now = performance.now();
+    this.activeVectorCluster = safeIdx;
+    this.ragSurgeTimestamp = now;
+    this.ragPulseTimestamp = now;
     this.emit();
   }
 
@@ -70,31 +62,20 @@ class SpatialStore {
     const now = performance.now();
     this.ragSurgeTimestamp = now;
     this.ragPulseTimestamp = now;
-    this.robotWaveTimestamp = now;
     this.emit();
   }
 
   setActiveProjectIndex(index: number) {
     const safeIdx = Math.max(0, Math.min(2, index));
     this.activeProjectIndex = safeIdx;
+    this.activeVectorCluster = safeIdx;
     this.ragSurgeTimestamp = performance.now();
     this.ragPulseTimestamp = performance.now();
     this.emit();
   }
 
   setActivePhotoIndex(index: number) {
-    const safeIdx = Math.max(0, Math.min(3, index));
-    this.activePhotoIndex = safeIdx;
-    this.photoSwitchTimestamp = performance.now();
-    this.aiFocusZone = 'photo';
-    this.emit();
-  }
-
-  setActiveRagStage(stage: number) {
-    const safeStage = Math.max(-1, Math.min(3, stage));
-    this.activeRagStage = safeStage;
-    this.ragSurgeTimestamp = performance.now();
-    this.emit();
+    this.triggerOpticalScan(index);
   }
 
   subscribe(listener: StateListener): () => void {

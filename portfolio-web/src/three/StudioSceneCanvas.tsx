@@ -2,9 +2,8 @@ import { Component, ReactNode, useEffect, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Environment, Lightformer, PerformanceMonitor, Sparkles } from '@react-three/drei';
 import { spatialStore } from '../lib/spatialStore';
-import { AiCompanionRobot } from './AiCompanionRobot';
-import { NeuralGyroscopeCore } from './NeuralGyroscopeCore';
 import { SpatialProjectMonolith } from './SpatialProjectMonolith';
+import { UnifiedOpticalNeuralCore } from './UnifiedOpticalNeuralCore';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -22,7 +21,7 @@ class StudioErrorBoundary extends Component<{ children: ReactNode }, ErrorBounda
       return (
         <div
           aria-hidden="true"
-          className="fixed inset-0 z-0 bg-[radial-gradient(circle_at_72%_32%,hsl(44_76%_88%_/_0.5),transparent_55%)] bg-[#FCFBF7]"
+          className="fixed inset-0 z-0 bg-[radial-gradient(circle_at_72%_32%,hsl(44_76%_88%_/_0.5),transparent_55%)] bg-[#FAF8F3]"
         />
       );
     }
@@ -100,7 +99,7 @@ export function StudioSceneCanvas() {
     <StudioErrorBoundary>
       <div
         aria-hidden="true"
-        className="fixed inset-0 z-0 pointer-events-none bg-[#FCFBF7]"
+        className="fixed inset-0 z-0 pointer-events-none bg-[#FAF8F3]"
       >
         <Canvas
           shadows
@@ -108,10 +107,10 @@ export function StudioSceneCanvas() {
           camera={{ position: [0, 0, 8.8], fov: 42, near: 0.1, far: 50 }}
           gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
         >
-          <color attach="background" args={['#FCFBF7']} />
-          <fog attach="fog" args={['#FCFBF7', 12, 26]} />
+          <color attach="background" args={['#FAF8F3']} />
+          <fog attach="fog" args={['#FAF8F3', 12, 26]} />
 
-          <ambientLight intensity={0.85} color="#FFF9EB" />
+          <ambientLight intensity={0.88} color="#FFFDF8" />
           <directionalLight
             position={[6, 8, 6]}
             intensity={1.9}
@@ -161,16 +160,15 @@ export function StudioSceneCanvas() {
             onIncline={() => setDpr(1.65)}
           />
 
-          <NeuralGyroscopeCore />
-          <AiCompanionRobot />
+          <UnifiedOpticalNeuralCore />
           <SpatialProjectMonolith />
 
           <Sparkles
-            count={48}
+            count={36}
             scale={[12, 8, 6]}
-            size={2.2}
-            speed={0.28}
-            opacity={0.48}
+            size={2.0}
+            speed={0.25}
+            opacity={0.35}
             color="#C79738"
           />
         </Canvas>

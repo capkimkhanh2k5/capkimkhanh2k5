@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react';
 import { useEffect, useState } from 'react';
-import { ArrowDownRight, Box, Move3d, Sparkles } from 'lucide-react';
+import { ArrowDownRight, Box } from 'lucide-react';
 import { Language } from '../data/profileData';
 import { spatialStore } from '../lib/spatialStore';
 
@@ -31,87 +31,78 @@ export function HeroStudioSection({ lang }: HeroStudioSectionProps) {
   return (
     <section
       id="top"
-      className="relative mx-auto flex min-h-[calc(100vh-76px)] max-w-7xl flex-col justify-center px-5 pt-28 pb-16 sm:px-8 md:pt-14 lg:px-12"
+      className="relative mx-auto flex min-h-[calc(100dvh-5.5rem)] max-w-7xl flex-col justify-center px-5 pt-16 pb-14 sm:px-8 lg:px-12"
     >
-      {/* Left-focused editorial layout leaving the right half open for the 24K Gold & Crystal Sphere */}
+      {/* Clean Hero Stack (max 4 elements): 1. Pill Badge, 2. 2-Line Display Headline, 3. Concise Subtext, 4. Action Row */}
       <div className="max-w-xl">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#E6DFCE] bg-[#FFFDF8]/90 px-4 py-2 text-xs font-bold tracking-[0.12em] uppercase text-[#976B1B]">
-          <Sparkles className="h-3.5 w-3.5 text-[#C79738]" aria-hidden="true" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#E6DFCE] bg-[#FFFDF9]/90 px-4 py-1.5 font-display-title text-[11px] font-bold tracking-[0.14em] uppercase text-[#976B1B]">
           <span>
             {lang === 'vi'
-              ? 'AI Engineer · ĐH Bách khoa Đà Nẵng · Khóa 2027'
-              : 'AI Engineer · DUT Da Nang · Class of 2027'}
+              ? 'AI ENGINEER · ĐH BÁCH KHOA ĐÀ NẴNG · 2027'
+              : 'AI ENGINEER · DUT DA NANG · CLASS OF 2027'}
           </span>
         </div>
 
         <h1 className="hero-headline mt-6 font-bold text-[#1C1A17]">
           {lang === 'vi' ? (
             <>
-              Kiến tạo Trí tuệ AI{' '}
-              <span className="font-serif-accent gold-gradient-text font-normal">tinh xảo</span>{' '}
-              &amp; Bền vững
+              Kiến tạo Hệ thống AI{' '}
+              <span className="font-serif-accent gold-gradient-text font-normal">
+                Thực chiến
+              </span>{' '}
+              &amp; Tinh xảo
             </>
           ) : (
             <>
-              Architecting AI{' '}
+              Engineering AI{' '}
               <span className="font-serif-accent gold-gradient-text font-normal">
                 with Precision
               </span>{' '}
-              &amp; Craft
+              &amp; Scale
             </>
           )}
         </h1>
 
-        <p className="mt-6 max-w-[56ch] text-base leading-relaxed text-[#666057] sm:text-lg">
+        <p className="mt-6 max-w-[48ch] text-base leading-relaxed text-[#666057] sm:text-lg">
           {lang === 'vi'
-            ? 'Tôi là Cáp Kim Khánh (2005) — đảm nhận trọn vẹn Team Lead, AI Engineer, Backend và DevOps để đưa hệ thống RAG & AI Agents vào vận hành thực tế.'
-            : 'I am Cap Kim Khanh (2005) — operating end-to-end as Team Lead, AI Engineer, Backend, and DevOps to ship grounded RAG and Agentic AI systems.'}
+            ? 'Cáp Kim Khánh (2005) — đảm nhận trọn vẹn Team Lead, AI Engineer, Backend & DevOps cho các hệ thống RAG và Tác tử AI tự hành.'
+            : 'Cap Kim Khanh (2005) — owning Team Lead, AI Engineering, Backend, and DevOps delivery for grounded RAG and Agentic systems.'}
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <a href="#about" className="btn-primary gap-2 text-sm">
-            <span>{lang === 'vi' ? 'Gặp AI 3D & Hồ sơ' : 'Meet 3D AI & Profile'}</span>
-            <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+        <div className="mt-9 flex flex-wrap items-center gap-3.5">
+          <a href="#about" className="btn-primary group gap-3 pr-2.5 text-sm">
+            <span>{lang === 'vi' ? 'Khám phá Hồ sơ' : 'Explore Profile'}</span>
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1C1A17]/10 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              <ArrowDownRight className="h-4 w-4 text-[#1C1A17]" aria-hidden="true" />
+            </span>
           </a>
 
           <a href="#projects" className="btn-secondary text-sm">
-            {lang === 'vi' ? 'Xem 3 Dự án Trọng tâm' : 'View 3 Flagship Projects'}
+            {lang === 'vi' ? '3 Dự án Trọng tâm' : 'Flagship Works'}
           </a>
-        </div>
 
-        {/* Direct 3D Crystal Sphere Interactive Controls */}
-        <div className="mt-9 inline-flex flex-wrap items-center gap-2.5 rounded-2xl border border-[#E6DFCE] bg-[#FFFDF8]/88 p-2.5 shadow-sm backdrop-blur-md">
           <button
             type="button"
             onClick={handleToggleExplode}
             onKeyDown={handleExplodeKey}
             aria-pressed={isDeconstructed}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 font-display-title text-xs font-bold tracking-wider uppercase transition-colors duration-200 ${
+            className={`inline-flex min-h-12 items-center gap-2 rounded-full border px-4 font-display-title text-xs font-bold tracking-wider uppercase transition-colors duration-200 ${
               isDeconstructed
-                ? 'bg-[#1C1A17] text-[#FCFBF7]'
-                : 'bg-[#F4F1EA] text-[#1C1A17] hover:bg-[#E6DFCE]'
+                ? 'border-[#C79738] bg-[#F7EED8] text-[#1C1A17]'
+                : 'border-[#E6DFCE] bg-[#FFFDF9]/85 text-[#666057] hover:border-[#C79738] hover:text-[#1C1A17]'
             }`}
           >
-            <Box className="h-4 w-4 text-[#C79738]" aria-hidden="true" />
+            <Box className="h-3.5 w-3.5 text-[#976B1B]" aria-hidden="true" />
             <span>
               {isDeconstructed
                 ? lang === 'vi'
-                  ? 'Thu gọn Quả cầu 3D'
-                  : 'Assemble 3D Sphere'
+                  ? 'Hợp nhất Lõi 3D'
+                  : 'Assemble Core'
                 : lang === 'vi'
-                  ? 'Bóc tách Quả cầu 3D'
-                  : 'Deconstruct 3D Sphere'}
+                  ? 'Tách Lõi 3D'
+                  : 'Expand 3D Core'}
             </span>
           </button>
-
-          <span className="inline-flex items-center gap-1.5 px-2.5 text-xs text-[#666057]">
-            <Move3d className="h-4 w-4 text-[#976B1B]" aria-hidden="true" />
-            <span>
-              {lang === 'vi'
-                ? 'Kéo để xoay 360° · Cuộn xuống gặp Robot AI'
-                : 'Drag to orbit 360° · Scroll down for AI Sentinel'}
-            </span>
-          </span>
         </div>
       </div>
     </section>

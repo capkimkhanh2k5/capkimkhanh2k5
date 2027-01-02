@@ -1,10 +1,9 @@
-import type { KeyboardEvent, MouseEvent } from 'react';
+import type { KeyboardEvent } from 'react';
 import { useState } from 'react';
-import { ArrowRight, Layers, Sparkles, Terminal } from 'lucide-react';
+import { ArrowRight, Minus, Plus } from 'lucide-react';
 import {
   EXPERTISE_PILLARS,
   Language,
-  OWNER_PROFILE,
   TECH_ARSENAL,
   TechArsenalItem,
 } from '../data/profileData';
@@ -13,11 +12,35 @@ interface EngineeringArsenalSectionProps {
   lang: Language;
 }
 
+const TECH_GROUPS: {
+  code: string;
+  label: { vi: string; en: string };
+  names: string[];
+}[] = [
+  {
+    code: '01',
+    label: { vi: 'AI & Truy xuất Vector', en: 'AI & Semantic Retrieval' },
+    names: ['Python', 'PyTorch', 'TensorFlow', 'RAG Architecture', 'AI Agents'],
+  },
+  {
+    code: '02',
+    label: { vi: 'Backend & Không gian Web', en: 'Backend & Spatial Web' },
+    names: ['FastAPI', 'Java Spring Boot', 'Django', 'TypeScript', 'React & Next.js', 'Three.js / WebGL'],
+  },
+  {
+    code: '03',
+    label: { vi: 'Dữ liệu & Cloud DevOps', en: 'Multi-DB & Cloud DevOps' },
+    names: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Docker', 'Google Cloud (GCP)', 'Nginx & GitHub CI'],
+  },
+];
+
+const TECH_MAP = new Map<string, TechArsenalItem>(
+  TECH_ARSENAL.map((item) => [item.name, item])
+);
+
 export function EngineeringArsenalSection({ lang }: EngineeringArsenalSectionProps) {
   const [activePillarIdx, setActivePillarIdx] = useState(0);
-  const [inspectedTech, setInspectedTech] = useState<TechArsenalItem | null>(null);
-
-  const activePillar = EXPERTISE_PILLARS[activePillarIdx] ?? EXPERTISE_PILLARS[0]!;
+  const [hoveredTech, setHoveredTech] = useState<TechArsenalItem | null>(null);
 
   const handlePillarKey = (ev: KeyboardEvent, idx: number) => {
     if (ev.key === 'Enter' || ev.key === ' ') {
@@ -29,260 +52,197 @@ export function EngineeringArsenalSection({ lang }: EngineeringArsenalSectionPro
   const handleTechKey = (ev: KeyboardEvent, item: TechArsenalItem) => {
     if (ev.key === 'Enter' || ev.key === ' ') {
       ev.preventDefault();
-      setInspectedTech(item);
+      setHoveredTech(item);
     }
-  };
-
-  const handleSlabPointerMove = (ev: MouseEvent) => {
-    const el = ev.currentTarget as Element;
-    if (!(el instanceof HTMLElement)) return;
-    const rect = el.getBoundingClientRect();
-    const x = ((ev.clientX - rect.left) / rect.width) * 100;
-    const y = ((ev.clientY - rect.top) / rect.height) * 100;
-    el.style.setProperty('--spot-x', `${x.toFixed(1)}%`);
-    el.style.setProperty('--spot-y', `${y.toFixed(1)}%`);
   };
 
   return (
     <section
       id="arsenal"
-      className="mx-auto max-w-7xl scroll-mt-20 px-5 py-20 sm:px-8 lg:px-12"
+      className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 lg:px-12 lg:py-28"
     >
-      {/* Focused Stacked Header */}
+      {/* Clean Stacked Header */}
       <div className="max-w-2xl">
-        <p className="font-display-title text-xs font-bold tracking-[0.16em] uppercase text-[#976B1B]">
-          {lang === 'vi' ? 'NĂNG LỰC KỸ THUẬT & HỆ SINH THÁI' : 'ENGINEERING CAPABILITIES & STACK'}
+        <p className="font-mono text-[11px] font-bold tracking-[0.18em] uppercase text-[#976B1B]">
+          {lang === 'vi' ? 'NĂNG LỰC KIẾN TRÚC HỆ THỐNG' : 'SYSTEMS ARCHITECTURE MATRIX'}
         </p>
-        <h2 className="section-headline mt-2 font-bold text-[#1C1A17]">
+        <h2 className="section-headline mt-3 font-bold text-[#1C1A17]">
           {lang === 'vi' ? (
             <>
-              Kiến trúc Toàn diện{' '}
+              Năng lực &amp; Hệ sinh thái{' '}
               <span className="font-serif-accent gold-gradient-text font-normal">
                 Từ Lõi AI đến Cloud
               </span>
             </>
           ) : (
             <>
-              Full-Cycle Stack{' '}
+              Engineering Craft{' '}
               <span className="font-serif-accent gold-gradient-text font-normal">
-                From AI to Cloud
+                From AI Core to Cloud
               </span>
             </>
           )}
         </h2>
-        <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-[#666057]">
-          {lang === 'vi'
-            ? 'Chọn từng trụ cột để xem sơ đồ luồng xử lý thực tế dưới vai trò Team Lead · AI Engineer · Backend · DevOps.'
-            : 'Inspect each capability pillar to explore the live system schematic led end-to-end across AI, Backend, and DevOps.'}
-        </p>
       </div>
 
-      {/* Interactive 3-Pillar Matrix + Live Schematic Console */}
-      <div className="mt-10 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
-        {/* Left: 3 Kinetic Slabs with Spotlight Follow */}
-        <div
-          className="flex flex-col gap-3.5 lg:col-span-7"
-          role="tablist"
-          aria-label={lang === 'vi' ? 'Các trụ cột năng lực' : 'Engineering pillars'}
-        >
-          {EXPERTISE_PILLARS.map((pillar, idx) => {
-            const isSelected = idx === activePillarIdx;
-            return (
+      {/* Linear / Dennis Snellenberg Open Hairline Capability Accordion Rows */}
+      <div className="mt-12 divide-y divide-[#E6DFCE] border-y border-[#E6DFCE]">
+        {EXPERTISE_PILLARS.map((pillar, idx) => {
+          const isOpen = idx === activePillarIdx;
+          return (
+            <div
+              key={pillar.id}
+              onMouseEnter={() => setActivePillarIdx(idx)}
+              className={`hairline-row px-2 transition-colors sm:px-5 ${
+                isOpen
+                  ? 'bg-gradient-to-r from-[#FFFDF9] via-[#F7EFE0]/70 to-transparent'
+                  : 'bg-transparent hover:bg-[#FFFDF9]/50'
+              }`}
+            >
               <button
-                key={pillar.id}
                 type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onMouseMove={handleSlabPointerMove}
-                onMouseEnter={() => setActivePillarIdx(idx)}
+                aria-expanded={isOpen}
                 onClick={() => setActivePillarIdx(idx)}
                 onKeyDown={(ev) => handlePillarKey(ev, idx)}
-                style={{
-                  backgroundImage: isSelected
-                    ? 'radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), hsl(42 64% 48% / 0.22), transparent 60%)'
-                    : 'radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), hsl(42 64% 58% / 0.14), transparent 60%)',
-                }}
-                className={`group relative min-h-11 w-full rounded-3xl border p-5 text-left transition-all duration-200 sm:p-6 ${
-                  isSelected
-                    ? 'border-[#C79738] bg-[#1C1A17] text-[#FCFBF7] shadow-[0_24px_50px_-20px_hsl(38_35%_20%_/_0.42)]'
-                    : 'border-[#E6DFCE] bg-[#FFFDF8] text-[#1C1A17] hover:-translate-y-0.5 hover:border-[#C79738]/75'
-                }`}
+                className="flex min-h-20 w-full items-center justify-between gap-4 py-6 text-left"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-full font-display-title text-xs font-bold ${
-                        isSelected
-                          ? 'bg-[#C79738] text-[#1C1A17]'
-                          : 'bg-[#F4F1EA] text-[#976B1B]'
-                      }`}
-                    >
-                      {pillar.number}
-                    </span>
-                    <span
-                      className={`text-[11px] font-bold tracking-[0.12em] uppercase ${
-                        isSelected ? 'text-[#ECCB69]' : 'text-[#976B1B]'
-                      }`}
-                    >
-                      {pillar.roleTag[lang]}
-                    </span>
-                  </div>
+                <div className="flex flex-wrap items-baseline gap-4 sm:gap-6">
+                  <span className="font-mono text-xs font-bold tracking-wider text-[#C79738]">
+                    {pillar.number}
+                  </span>
+                  <h3 className="font-display-title text-xl font-bold text-[#1C1A17] sm:text-2xl lg:text-3xl">
+                    {pillar.title[lang]}
+                  </h3>
+                </div>
 
+                <div className="flex shrink-0 items-center gap-4">
+                  <span className="hidden font-mono text-[11px] font-bold tracking-wider uppercase text-[#976B1B] md:inline">
+                    {pillar.roleTag[lang]}
+                  </span>
                   <span
-                    className={`rounded-full px-3 py-1 font-mono text-[11px] font-bold ${
-                      isSelected
-                        ? 'bg-[#FCFBF7]/10 text-[#ECCB69]'
-                        : 'bg-[#F4F1EA] text-[#666057]'
+                    className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${
+                      isOpen
+                        ? 'border-[#C79738] bg-[#F7EED8] text-[#1C1A17]'
+                        : 'border-[#E6DFCE] bg-[#FFFDF9] text-[#666057]'
                     }`}
                   >
-                    {pillar.metricBadge}
+                    {isOpen ? (
+                      <Minus className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Plus className="h-4 w-4" aria-hidden="true" />
+                    )}
                   </span>
                 </div>
-
-                <h3 className="mt-3 font-display-title text-lg font-bold sm:text-xl">
-                  {pillar.title[lang]}
-                </h3>
-                <p
-                  className={`mt-1.5 max-w-[60ch] text-sm leading-relaxed ${
-                    isSelected ? 'text-[#EAE3D2]' : 'text-[#666057]'
-                  }`}
-                >
-                  {pillar.description[lang]}
-                </p>
-
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {pillar.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
-                        isSelected
-                          ? 'border-[#C79738]/45 bg-[#2A2620] text-[#FCFBF7]'
-                          : 'border-[#E6DFCE] bg-[#FCFBF7] text-[#1C1A17]'
-                      }`}
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
               </button>
-            );
-          })}
-        </div>
 
-        {/* Right: Live Morphing Architecture Schematic Console */}
-        <div
-          className="flex flex-col justify-between rounded-3xl border border-[#C79738]/55 bg-[#1C1A17] p-6 text-[#FCFBF7] shadow-[0_28px_64px_-22px_hsl(38_36%_18%_/_0.45)] sm:p-7 lg:col-span-5"
-          role="tabpanel"
-        >
-          <div>
-            <div className="flex items-center justify-between gap-2 border-b border-[#FCFBF7]/12 pb-4">
-              <div className="flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#ECCB69]">
-                <Terminal className="h-4 w-4" aria-hidden="true" />
-                <span>
-                  {lang === 'vi' ? 'SƠ ĐỒ KIẾN TRÚC ĐỘNG' : 'LIVE SYSTEM SCHEMATIC'}
-                </span>
-              </div>
-              <span className="rounded-full border border-[#C79738]/50 bg-[#2A2620] px-3 py-1 font-mono text-[11px] font-bold text-[#ECCB69]">
-                PILLAR {activePillar.number}
-              </span>
-            </div>
-
-            <div className="mt-4">
-              <div className="text-xs font-bold tracking-wider uppercase text-[#D6C9AF]">
-                {OWNER_PROFILE.rolesSummary}
-              </div>
-              <h3 className="mt-1 font-display-title text-xl font-bold text-[#FCFBF7]">
-                {activePillar.title[lang]}
-              </h3>
-            </div>
-
-            {/* Animated 4-Node Signal Flow Topology */}
-            <div key={activePillar.id} className="mt-6 space-y-3">
-              {activePillar.topologyNodes.map((node, nIdx) => (
-                <div
-                  key={node.step}
-                  className="relative flex items-center justify-between gap-3 rounded-2xl border border-[#C79738]/35 bg-[#26221C] px-4 py-3.5 transition-transform duration-300"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#C79738]/60 bg-[#1C1A17] font-mono text-xs font-bold text-[#ECCB69]">
-                      {node.step}
-                    </span>
-                    <div>
-                      <div className="font-display-title text-sm font-bold text-[#FCFBF7]">
-                        {node.name}
+              {/* Smooth CSS Grid Expandable Blueprint */}
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  isOpen ? 'grid-rows-[1fr] opacity-100 pb-7' : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="grid grid-cols-1 items-center gap-6 pt-1 lg:grid-cols-12">
+                    <div className="lg:col-span-5">
+                      <p className="max-w-[54ch] text-sm leading-relaxed text-[#666057] sm:text-base">
+                        {pillar.description[lang]}
+                      </p>
+                      <div className="mt-4 inline-flex items-center gap-2 font-mono text-xs font-bold text-[#976B1B]">
+                        <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#C79738]" aria-hidden="true" />
+                        <span>{pillar.metricBadge}</span>
                       </div>
-                      <div className="text-xs text-[#C8BEAA]">{node.sub}</div>
+                    </div>
+
+                    {/* Fine-Line Porcelain & 24K Gold 4-Node Topology Diagram */}
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:col-span-7 xl:grid-cols-4">
+                      {pillar.topologyNodes.map((node, nIdx) => (
+                        <div
+                          key={node.step}
+                          className="relative flex flex-col justify-between rounded-2xl border border-[#C79738]/40 bg-[#FFFDF9] p-3.5"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-[10px] font-bold text-[#C79738]">
+                              {node.step}
+                            </span>
+                            {nIdx < pillar.topologyNodes.length - 1 && (
+                              <ArrowRight className="h-3.5 w-3.5 text-[#C79738]" aria-hidden="true" />
+                            )}
+                          </div>
+                          <div className="mt-2 font-display-title text-xs font-bold text-[#1C1A17]">
+                            {node.name}
+                          </div>
+                          <div className="mt-0.5 text-[11px] text-[#666057]">{node.sub}</div>
+                        </div>
+                      ))}
                     </div>
                   </div>
-
-                  {nIdx < activePillar.topologyNodes.length - 1 ? (
-                    <ArrowRight className="h-4 w-4 shrink-0 text-[#ECCB69]" aria-hidden="true" />
-                  ) : (
-                    <Sparkles className="h-4 w-4 shrink-0 text-[#ECCB69]" aria-hidden="true" />
-                  )}
                 </div>
-              ))}
+              </div>
             </div>
-          </div>
-
-          <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-[#FCFBF7]/12 bg-[#26221C]/80 px-4 py-3 text-xs text-[#D6C9AF]">
-            <span className="inline-flex items-center gap-2 font-bold text-[#ECCB69]">
-              <Layers className="h-4 w-4" aria-hidden="true" />
-              <span>{lang === 'vi' ? 'Triển khai Thực chiến' : 'Production Proven'}</span>
-            </span>
-            <span className="font-mono text-[#FCFBF7]">
-              TRADE RAG · RagDraft · DANASEA
-            </span>
-          </div>
-        </div>
+          );
+        })}
       </div>
 
-      {/* Single Kinetic Inspectable Tech Arsenal Ribbon (Pause on Hover + Project Mapping) */}
-      <div className="mt-8 overflow-hidden rounded-3xl border border-[#E6DFCE] bg-[#FFFDF8] p-5 shadow-sm">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs font-bold tracking-[0.12em] uppercase text-[#976B1B]">
-            {lang === 'vi' ? 'KHO CÔNG NGHỆ TƯƠNG TÁC (RÊ CHUỘT ĐỂ DỪNG & XEM DỰ ÁN)' : 'INSPECTABLE TECH STACK (HOVER TO PAUSE & TRACE PROJECTS)'}
+      {/* 3-Column Open Architectural Tech Matrix (Hover highlights flagship project trace) */}
+      <div className="mt-14">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="font-mono text-xs font-bold tracking-[0.14em] uppercase text-[#976B1B]">
+            {lang === 'vi'
+              ? 'BẢN ĐỒ CÔNG NGHỆ CỐT LÕI (RÊ CHUỘT ĐỂ XEM DỰ ÁN ÁP DỤNG)'
+              : 'CORE TECHNICAL STACK (HOVER TO TRACE PRODUCTION PROJECTS)'}
           </div>
 
-          {inspectedTech ? (
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#C79738] bg-[#1C1A17] px-4 py-1.5 text-xs font-bold text-[#FCFBF7]">
-              <span className="text-[#ECCB69]">{inspectedTech.name}</span>
-              <span className="text-[#C8BEAA]">— {inspectedTech.domain[lang]} ·</span>
-              <span className="text-[#FCFBF7]">{inspectedTech.projects.join(' · ')}</span>
-            </div>
-          ) : (
-            <div className="text-xs text-[#666057]">
-              {lang === 'vi'
-                ? '18 công nghệ cốt lõi · Đang vận hành song song trong 3 hệ thống'
-                : '18 core technologies · Deployed across 3 flagship systems'}
-            </div>
-          )}
+          <div className="min-h-8 text-xs font-bold text-[#1C1A17]">
+            {hoveredTech ? (
+              <span className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#C79738] bg-[#FFFDF9] px-4 py-1.5">
+                <span className="text-[#976B1B]">{hoveredTech.name}</span>
+                <span className="text-[#666057]">· {hoveredTech.domain[lang]} ·</span>
+                <span>{hoveredTech.projects.join(' · ')}</span>
+              </span>
+            ) : (
+              <span className="font-normal text-[#666057]">
+                {lang === 'vi'
+                  ? '18 công nghệ vận hành thực tế trên TRADE RAG, RagDraftingAI & DANASEA'
+                  : '18 production technologies across TRADE RAG, RagDraftingAI & DANASEA'}
+              </span>
+            )}
+          </div>
         </div>
 
-        <div className="arsenal-marquee-viewport overflow-hidden">
-          <div className="arsenal-marquee-track flex w-max gap-3 py-1">
-            {[...TECH_ARSENAL, ...TECH_ARSENAL].map((item, i) => {
-              const isHighlighted = inspectedTech?.name === item.name;
-              return (
-                <button
-                  key={`${item.name}-${i}`}
-                  type="button"
-                  onMouseEnter={() => setInspectedTech(item)}
-                  onFocus={() => setInspectedTech(item)}
-                  onClick={() => setInspectedTech(item)}
-                  onKeyDown={(ev) => handleTechKey(ev, item)}
-                  className={`inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-full border px-4 text-xs font-bold transition-colors duration-200 ${
-                    isHighlighted
-                      ? 'border-[#C79738] bg-[#1C1A17] text-[#ECCB69]'
-                      : 'border-[#E6DFCE] bg-[#FCFBF7] text-[#1C1A17] hover:border-[#C79738]'
-                  }`}
-                >
-                  <span className="inline-block h-2 w-2 rounded-full bg-[#C79738]" aria-hidden="true" />
-                  <span>{item.name}</span>
-                </button>
-              );
-            })}
-          </div>
+        <div className="grid grid-cols-1 gap-8 border-t border-[#E6DFCE] pt-8 md:grid-cols-3">
+          {TECH_GROUPS.map((group) => (
+            <div key={group.code}>
+              <div className="flex items-center gap-2 font-mono text-xs font-bold tracking-wider uppercase text-[#976B1B]">
+                <span className="text-[#C79738]">{group.code} /</span>
+                <span>{group.label[lang]}</span>
+              </div>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {group.names.map((name) => {
+                  const techItem = TECH_MAP.get(name);
+                  if (!techItem) return null;
+                  const isActive = hoveredTech?.name === techItem.name;
+                  return (
+                    <button
+                      key={techItem.name}
+                      type="button"
+                      onMouseEnter={() => setHoveredTech(techItem)}
+                      onFocus={() => setHoveredTech(techItem)}
+                      onClick={() => setHoveredTech(techItem)}
+                      onKeyDown={(ev) => handleTechKey(ev, techItem)}
+                      className={`min-h-11 rounded-full border px-4 text-xs font-bold transition-colors duration-200 ${
+                        isActive
+                          ? 'border-[#C79738] bg-[#F7EED8] text-[#1C1A17]'
+                          : 'border-[#E6DFCE] bg-[#FFFDF9]/85 text-[#1C1A17] hover:border-[#C79738]'
+                      }`}
+                    >
+                      {techItem.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
