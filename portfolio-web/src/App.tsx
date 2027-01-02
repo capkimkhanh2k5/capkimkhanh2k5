@@ -80,7 +80,7 @@ export function App() {
 
     const ctx = gsap.context(() => {
       if (!prefersReduced) {
-        gsap.from('main > section, main > div > section', {
+        gsap.from('main > section:not(#hometown), main > div > section:not(#hometown)', {
           opacity: 0,
           y: 20,
           duration: 0.7,
