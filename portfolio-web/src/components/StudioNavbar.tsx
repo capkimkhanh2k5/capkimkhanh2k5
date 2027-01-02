@@ -8,7 +8,7 @@ interface StudioNavbarProps {
 
 const NAV_LINKS: { href: string; label: { vi: string; en: string } }[] = [
   { href: '#about', label: { vi: 'Giới thiệu', en: 'About' } },
-  { href: '#hometown', label: { vi: 'Quảng Trị', en: 'Heritage' } },
+  { href: '#arsenal', label: { vi: 'Năng lực', en: 'Stack' } },
   { href: '#rag-engine', label: { vi: 'RAG 3D', en: 'RAG 3D' } },
   { href: '#projects', label: { vi: 'Dự án', en: 'Projects' } },
   { href: '#contact', label: { vi: 'Liên hệ', en: 'Contact' } },

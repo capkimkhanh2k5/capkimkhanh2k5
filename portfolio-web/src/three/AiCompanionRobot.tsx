@@ -35,6 +35,36 @@ const SCAN_RING_FRAG = /* glsl */ `
   }
 `;
 
+const BEAM_CONE_VERT = /* glsl */ `
+  varying vec2 vUv;
+  varying vec3 vNormal;
+  varying vec3 vViewPos;
+  void main() {
+    vUv = uv;
+    vNormal = normalize(normalMatrix * normal);
+    vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+    vViewPos = -mvPos.xyz;
+    gl_Position = projectionMatrix * mvPos;
+  }
+`;
+
+const BEAM_CONE_FRAG = /* glsl */ `
+  uniform float uTime;
+  uniform float uOpacity;
+  varying vec2 vUv;
+  varying vec3 vNormal;
+  varying vec3 vViewPos;
+  void main() {
+    vec3 viewDir = normalize(vViewPos);
+    float fresnel = pow(max(0.0, 1.0 - abs(dot(vNormal, viewDir))), 1.45);
+    float longitudinal = smoothstep(0.0, 0.16, vUv.y) * smoothstep(1.0, 0.2, vUv.y);
+    float scan = 0.72 + 0.28 * sin(vUv.y * 28.0 - uTime * 4.2);
+    vec3 gold = mix(vec3(0.84, 0.62, 0.22), vec3(1.0, 0.92, 0.68), vUv.y);
+    float alpha = longitudinal * (0.28 + fresnel * 0.72) * scan * uOpacity;
+    gl_FragColor = vec4(gold, alpha);
+  }
+`;
+
 export function AiCompanionRobot() {
   const { size } = useThree();
   const rootRef = useRef<THREE.Group>(null);
@@ -51,6 +81,12 @@ export function AiCompanionRobot() {
   const scanWaveOneRef = useRef<THREE.Mesh>(null);
   const scanWaveTwoRef = useRef<THREE.Mesh>(null);
   const stabilizerRingRef = useRef<THREE.Mesh>(null);
+
+  const holoProjectorRef = useRef<THREE.Group>(null);
+  const beamConeRef = useRef<THREE.Mesh>(null);
+  const beamRingOneRef = useRef<THREE.Mesh>(null);
+  const beamRingTwoRef = useRef<THREE.Mesh>(null);
+  const beamRingThreeRef = useRef<THREE.Mesh>(null);
 
   const explodeRef = useRef(0);
   const blinkTimerRef = useRef(0);
@@ -99,19 +135,37 @@ export function AiCompanionRobot() {
     []
   );
 
+  const beamConeMaterial = useMemo(
+    () =>
+      new THREE.ShaderMaterial({
+        vertexShader: BEAM_CONE_VERT,
+        fragmentShader: BEAM_CONE_FRAG,
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        uniforms: {
+          uTime: { value: 0 },
+          uOpacity: { value: 0.22 },
+        },
+      }),
+    []
+  );
+
   useEffect(() => {
     return () => {
       shadowMaterial.dispose();
       holoMaterial.dispose();
+      beamConeMaterial.dispose();
     };
-  }, [shadowMaterial, holoMaterial]);
+  }, [shadowMaterial, holoMaterial, beamConeMaterial]);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const t = state.clock.getElapsedTime();
-    const isMobile = size.width < 768;
+    const isDesktop = size.width >= 1024;
+    const aspect = size.width / Math.max(1, size.height);
 
-    // 1. Driven strictly by #ai-sentinel section visibility ratio (0 on Hero, 1 on AI Sentinel stage, 0 below)
+    // 1. Driven strictly by #about holographic theater visibility ratio
     const targetWeight = spatialStore.stageWeights.sentinel;
     visibilityWeightRef.current = THREE.MathUtils.lerp(
       visibilityWeightRef.current,
@@ -122,33 +176,44 @@ export function AiCompanionRobot() {
 
     const now = performance.now();
     const waveAge = now - spatialStore.robotWaveTimestamp;
+    const photoSwitchAge = now - spatialStore.photoSwitchTimestamp;
+    const isPhotoScanning = photoSwitchAge >= 0 && photoSwitchAge < 1200;
     const isScanning =
-      spatialStore.aiMode === 'scan' || (waveAge >= 0 && waveAge < 2400);
+      spatialStore.aiMode === 'scan' || (waveAge >= 0 && waveAge < 2400) || isPhotoScanning;
     const scanStrength = isScanning ? 1.0 : 0.0;
+    const photoPulse = isPhotoScanning
+      ? Math.sin((photoSwitchAge / 1200) * Math.PI)
+      : 0;
 
     holoMaterial.uniforms.uTime!.value = t;
-    holoMaterial.uniforms.uIntensity!.value = (0.58 + scanStrength * 0.4) * w;
+    holoMaterial.uniforms.uIntensity!.value = (0.58 + scanStrength * 0.42) * w;
 
-    const baseX = isMobile ? 0 : 2.3;
-    const baseY = isMobile ? 1.1 : -0.05;
-    const hoverBob = spatialStore.reducedMotion ? 0 : Math.sin(t * 1.45) * 0.09;
+    beamConeMaterial.uniforms.uTime!.value = t;
+    beamConeMaterial.uniforms.uOpacity!.value =
+      isDesktop ? (0.2 + photoPulse * 0.34) * w : 0;
+
+    const baseX = isDesktop ? Math.min(3.35, Math.max(2.35, aspect * 1.92)) : 0;
+    const baseY = isDesktop ? -0.04 : 1.25;
+    const hoverBob = spatialStore.reducedMotion ? 0 : Math.sin(t * 1.45) * 0.085;
 
     if (rootRef.current) {
       rootRef.current.visible = w > 0.02;
       rootRef.current.position.x = baseX;
       rootRef.current.position.y = baseY + hoverBob - (1 - w) * 0.85;
       rootRef.current.position.z = (1 - w) * -1.8;
-      rootRef.current.scale.setScalar((isMobile ? 0.72 : 1.06) * Math.max(0.001, w));
+      rootRef.current.scale.setScalar((isDesktop ? 1.04 : 0.68) * Math.max(0.001, w));
 
-      const bodyRotY = spatialStore.dragRotation.y * 0.65 + spatialStore.pointerNDC.x * 0.2;
-      const bodyRotX = spatialStore.dragRotation.x * 0.35;
+      const baseBodyYaw = isDesktop ? -0.38 : 0;
+      const bodyRotY =
+        baseBodyYaw + spatialStore.dragRotation.y * 0.45 + spatialStore.pointerNDC.x * 0.14;
+      const bodyRotX = spatialStore.dragRotation.x * 0.28;
       rootRef.current.rotation.y = THREE.MathUtils.lerp(rootRef.current.rotation.y, bodyRotY, dt * 5);
       rootRef.current.rotation.x = THREE.MathUtils.lerp(rootRef.current.rotation.x, bodyRotX, dt * 5);
     }
 
     if (shadowRef.current) {
       shadowRef.current.visible = w > 0.05;
-      shadowRef.current.position.set(baseX, baseY - 2.15, 0);
+      shadowRef.current.position.set(baseX, baseY - 2.1, 0);
       shadowMaterial.uniforms.uOpacity!.value = 0.22 * w;
     }
 
@@ -157,15 +222,34 @@ export function AiCompanionRobot() {
     explodeRef.current = THREE.MathUtils.lerp(explodeRef.current, isExplode ? 1 : 0, dt * 4.8);
     const exp = explodeRef.current;
 
-    // 3. Cursor-Tracking Head + Horological Dual Iris Optics + Mechanical Shutter Blink
-    if (headRef.current) {
-      const lookYaw = spatialStore.pointerNDC.x * 0.48;
-      const lookPitch = spatialStore.pointerNDC.y * -0.28;
-      const nodTilt = isScanning ? Math.sin(t * 3.0) * 0.08 : 0;
+    // 3. Directional Gaze Lock onto Active Portrait vs. Story Narration
+    const lookingAtPhoto =
+      spatialStore.aiFocusZone === 'photo' || isPhotoScanning;
 
-      headRef.current.rotation.y = THREE.MathUtils.lerp(headRef.current.rotation.y, lookYaw, dt * 7);
-      headRef.current.rotation.x = THREE.MathUtils.lerp(headRef.current.rotation.x, lookPitch, dt * 7);
-      headRef.current.rotation.z = THREE.MathUtils.lerp(headRef.current.rotation.z, nodTilt, dt * 6);
+    if (headRef.current) {
+      const photoPitchByIdx = [0.06, 0.02, -0.03, 0.05][spatialStore.activePhotoIndex] ?? 0;
+      let targetYaw = spatialStore.pointerNDC.x * 0.42;
+      let targetPitch = spatialStore.pointerNDC.y * -0.24;
+      let targetTilt = isScanning && !spatialStore.reducedMotion ? Math.sin(t * 3.0) * 0.08 : 0;
+
+      if (isDesktop) {
+        if (lookingAtPhoto) {
+          targetYaw = -0.52 + spatialStore.pointerNDC.x * 0.14;
+          targetPitch = photoPitchByIdx + spatialStore.pointerNDC.y * -0.12;
+          targetTilt = 0.065 + (isPhotoScanning && !spatialStore.reducedMotion ? Math.sin(t * 6.0) * 0.035 : 0);
+        } else {
+          targetYaw = -0.22 + spatialStore.pointerNDC.x * 0.14;
+          targetPitch =
+            -0.02 +
+            (spatialStore.reducedMotion ? 0 : Math.sin(t * 2.3) * 0.03) +
+            spatialStore.pointerNDC.y * -0.12;
+          targetTilt = -0.02;
+        }
+      }
+
+      headRef.current.rotation.y = THREE.MathUtils.lerp(headRef.current.rotation.y, targetYaw, dt * 6.5);
+      headRef.current.rotation.x = THREE.MathUtils.lerp(headRef.current.rotation.x, targetPitch, dt * 6.5);
+      headRef.current.rotation.z = THREE.MathUtils.lerp(headRef.current.rotation.z, targetTilt, dt * 6);
       headRef.current.position.y = 0.84 + exp * 0.44;
     }
 
@@ -177,15 +261,17 @@ export function AiCompanionRobot() {
     if (leftIrisRef.current && rightIrisRef.current) {
       leftIrisRef.current.scale.y = THREE.MathUtils.lerp(leftIrisRef.current.scale.y, targetIrisScaleY, dt * 26);
       rightIrisRef.current.scale.y = THREE.MathUtils.lerp(rightIrisRef.current.scale.y, targetIrisScaleY, dt * 26);
-      const shiftX = spatialStore.pointerNDC.x * 0.04;
-      const shiftY = spatialStore.pointerNDC.y * 0.025;
+      const gazeShiftX = isDesktop ? (lookingAtPhoto ? -0.052 : -0.022) : 0;
+      const shiftX = gazeShiftX + spatialStore.pointerNDC.x * 0.026;
+      const shiftY = spatialStore.pointerNDC.y * 0.022;
       leftIrisRef.current.position.x = -0.21 + shiftX;
       rightIrisRef.current.position.x = 0.21 + shiftX;
       leftIrisRef.current.position.y = 0.02 + shiftY;
       rightIrisRef.current.position.y = 0.02 + shiftY;
       if (!spatialStore.reducedMotion) {
-        leftIrisRef.current.rotation.z = t * (isScanning ? 2.6 : 0.7);
-        rightIrisRef.current.rotation.z = -t * (isScanning ? 2.6 : 0.7);
+        const irisSpinSpeed = isPhotoScanning ? 4.2 : isScanning ? 2.6 : 0.75;
+        leftIrisRef.current.rotation.z = t * irisSpinSpeed;
+        rightIrisRef.current.rotation.z = -t * irisSpinSpeed;
       }
     }
 
@@ -215,13 +301,27 @@ export function AiCompanionRobot() {
       }
     }
 
-    // 6. Multi-Segment Cybernetic Arms
+    // 6. Presenter Left Arm + Holographic Projection Emitter Rings
     if (leftShoulderRef.current && rightShoulderRef.current) {
       leftShoulderRef.current.position.x = -0.82 - exp * 0.48;
-      leftShoulderRef.current.position.y = -0.02 + (spatialStore.reducedMotion ? 0 : Math.sin(t * 1.6) * 0.04);
+      const presentingArm = isDesktop && !isExplode && w > 0.15;
+      const leftTargetRotZ = presentingArm ? -1.05 : 0.16 + exp * 0.26;
+      const leftTargetRotX = presentingArm ? 0.36 + (isPhotoScanning ? 0.12 : 0) : 0;
+      const leftTargetY = presentingArm ? 0.08 : -0.02 + (spatialStore.reducedMotion ? 0 : Math.sin(t * 1.6) * 0.04);
+
+      leftShoulderRef.current.position.y = THREE.MathUtils.lerp(
+        leftShoulderRef.current.position.y,
+        leftTargetY,
+        dt * 6
+      );
       leftShoulderRef.current.rotation.z = THREE.MathUtils.lerp(
         leftShoulderRef.current.rotation.z,
-        0.16 + exp * 0.26,
+        leftTargetRotZ,
+        dt * 6
+      );
+      leftShoulderRef.current.rotation.x = THREE.MathUtils.lerp(
+        leftShoulderRef.current.rotation.x,
+        leftTargetRotX,
         dt * 6
       );
 
@@ -251,6 +351,25 @@ export function AiCompanionRobot() {
       }
     }
 
+    // Animate holographic light cone and 3 projection rings extending toward the portrait
+    if (holoProjectorRef.current) {
+      holoProjectorRef.current.visible = isDesktop && !isExplode && w > 0.15;
+    }
+    if (beamConeRef.current) {
+      beamConeRef.current.scale.set(1 + photoPulse * 0.18, 1, 1 + photoPulse * 0.18);
+    }
+    const animateBeamRing = (ring: THREE.Mesh | null, phase: number, baseS: number) => {
+      if (!ring) return;
+      const pulse = spatialStore.reducedMotion
+        ? 1
+        : 1 + Math.sin(t * 2.8 + phase) * 0.12 + photoPulse * 0.35;
+      ring.scale.setScalar(baseS * pulse);
+      ring.rotation.z = spatialStore.reducedMotion ? 0 : t * (0.9 + phase * 0.2);
+    };
+    animateBeamRing(beamRingOneRef.current, 0, 1);
+    animateBeamRing(beamRingTwoRef.current, 1.4, 1);
+    animateBeamRing(beamRingThreeRef.current, 2.8, 1);
+
     // 7. Dual Expanding Fresnel Neural Scan Waves
     const animateWave = (mesh: THREE.Mesh | null, offset: number) => {
       if (!mesh) return;
@@ -271,11 +390,11 @@ export function AiCompanionRobot() {
 
   return (
     <group>
-      <mesh ref={shadowRef} position={[2.3, -2.2, 0]} rotation={[-Math.PI / 2, 0, 0]} material={shadowMaterial}>
+      <mesh ref={shadowRef} position={[2.5, -2.2, 0]} rotation={[-Math.PI / 2, 0, 0]} material={shadowMaterial}>
         <planeGeometry args={[4.8, 4.8]} />
       </mesh>
 
-      <group ref={rootRef} position={[2.3, -0.05, 0]} scale={0.001}>
+      <group ref={rootRef} position={[2.5, -0.04, 0]} scale={0.001}>
         {/* Dual Holographic Neural Crown Rings */}
         <group ref={crownRef} position={[0, 1.56, 0]}>
           <mesh rotation={[Math.PI / 2, 0, 0]}>
@@ -319,13 +438,11 @@ export function AiCompanionRobot() {
             />
           </mesh>
 
-          {/* 24K Gold Cranial Crest Seam */}
           <mesh rotation={[0, Math.PI / 2, 0]}>
             <torusGeometry args={[0.625, 0.022, 14, 64, Math.PI]} />
             <meshPhysicalMaterial color="#D4A23A" metalness={0.98} roughness={0.14} envMapIntensity={2.4} />
           </mesh>
 
-          {/* Concentric Dual-Ring Gyro Ear Pods */}
           {[-0.75, 0.75].map((ex, idx) => (
             <group key={`ear-${idx}`} position={[ex, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
               <mesh>
@@ -343,7 +460,6 @@ export function AiCompanionRobot() {
             </group>
           ))}
 
-          {/* Obsidian Optical Visor + Double Gold Bezel */}
           <mesh position={[0, 0.01, 0.46]} scale={[1.08, 0.58, 0.44]}>
             <sphereGeometry args={[0.47, 36, 36]} />
             <meshPhysicalMaterial color="#151311" metalness={0.25} roughness={0.05} clearcoat={1} />
@@ -356,7 +472,6 @@ export function AiCompanionRobot() {
             <torusGeometry args={[0.43, 0.01, 14, 72]} />
           </mesh>
 
-          {/* Horological Golden Iris Rings & Luminous Pupils */}
           <group ref={leftIrisRef} position={[-0.21, 0.02, 0.68]}>
             <mesh>
               <torusGeometry args={[0.088, 0.014, 14, 32]} />
@@ -382,7 +497,6 @@ export function AiCompanionRobot() {
 
         {/* Sculpted Porcelain Armor Torso + Open Sternum Diamond Tensor Reactor */}
         <group ref={torsoRef} position={[0, -0.28, 0]}>
-          {/* Multi-layered Neck Gimbal Collar */}
           <mesh position={[0, 0.54, 0]} rotation={[Math.PI / 2, 0, 0]}>
             <torusGeometry args={[0.38, 0.048, 20, 56]} />
             <meshPhysicalMaterial color="#D4A23A" metalness={0.96} roughness={0.14} envMapIntensity={2.3} />
@@ -392,7 +506,6 @@ export function AiCompanionRobot() {
             <meshPhysicalMaterial color="#FAF7F0" roughness={0.18} clearcoat={1} />
           </mesh>
 
-          {/* Tapered Ceramic Armor Chest */}
           <mesh castShadow>
             <cylinderGeometry args={[0.56, 0.28, 0.94, 42]} />
             <meshPhysicalMaterial
@@ -404,7 +517,6 @@ export function AiCompanionRobot() {
             />
           </mesh>
 
-          {/* Gold Rib Accents framing the torso */}
           {[-0.36, 0.36].map((rx) => (
             <mesh key={`rib-${rx}`} position={[rx, 0.06, 0.32]} rotation={[0.18, 0, rx > 0 ? -0.26 : 0.26]}>
               <boxGeometry args={[0.045, 0.56, 0.14]} />
@@ -412,7 +524,6 @@ export function AiCompanionRobot() {
             </mesh>
           ))}
 
-          {/* Refractive Diamond Tensor Heart */}
           <group ref={crystalCoreRef} position={[0, 0.06, 0.34]}>
             <mesh rotation={[0, 0, 0]}>
               <torusGeometry args={[0.28, 0.026, 16, 48]} />
@@ -446,7 +557,6 @@ export function AiCompanionRobot() {
             </mesh>
           </group>
 
-          {/* Lower Pelvic Tip & Stabilizer Ring */}
           <mesh position={[0, -0.47, 0]}>
             <sphereGeometry args={[0.28, 32, 32]} />
             <meshPhysicalMaterial color="#D4A23A" metalness={0.96} roughness={0.15} envMapIntensity={2.2} />
@@ -477,6 +587,39 @@ export function AiCompanionRobot() {
           <mesh position={[0.04, -0.68, 0]}>
             <capsuleGeometry args={[0.022, 0.12, 8, 12]} />
             <meshPhysicalMaterial color="#D4A23A" metalness={0.96} roughness={0.14} />
+          </mesh>
+        </group>
+
+        {/* Holographic Emitter Beam & Rings Extending Leftward Toward Profile Theater */}
+        <group ref={holoProjectorRef} position={[-1.38, 0.14, 0.28]}>
+          <mesh>
+            <octahedronGeometry args={[0.085, 0]} />
+            <meshStandardMaterial
+              color="#FFF0BC"
+              emissive="#E5A93B"
+              emissiveIntensity={2.2}
+              toneMapped={false}
+            />
+          </mesh>
+          <mesh
+            ref={beamConeRef}
+            position={[-0.86, 0.04, 0.18]}
+            rotation={[0, 0.2, -Math.PI / 2]}
+            material={beamConeMaterial}
+          >
+            <coneGeometry args={[0.68, 1.85, 28, 1, true]} />
+          </mesh>
+          <mesh ref={beamRingOneRef} position={[-0.42, 0.02, 0.08]} rotation={[0, Math.PI / 2 - 0.22, 0]}>
+            <torusGeometry args={[0.24, 0.014, 12, 40]} />
+            <meshBasicMaterial color="#D4A23A" transparent opacity={0.65} />
+          </mesh>
+          <mesh ref={beamRingTwoRef} position={[-0.92, 0.04, 0.18]} rotation={[0, Math.PI / 2 - 0.22, 0]}>
+            <torusGeometry args={[0.42, 0.014, 12, 48]} />
+            <meshBasicMaterial color="#E5BF60" transparent opacity={0.55} />
+          </mesh>
+          <mesh ref={beamRingThreeRef} position={[-1.44, 0.06, 0.28]} rotation={[0, Math.PI / 2 - 0.22, 0]}>
+            <torusGeometry args={[0.6, 0.012, 12, 56]} />
+            <meshBasicMaterial color="#F2D489" transparent opacity={0.42} />
           </mesh>
         </group>
 

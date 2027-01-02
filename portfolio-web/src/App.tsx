@@ -2,28 +2,25 @@ import { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { AboutExpertiseSection } from './components/AboutExpertiseSection';
-import { AiSentinelStageSection } from './components/AiSentinelStageSection';
 import { AiSpotlightAndContactSection } from './components/AiSpotlightAndContactSection';
+import { EngineeringArsenalSection } from './components/EngineeringArsenalSection';
 import { HeroStudioSection } from './components/HeroStudioSection';
 import { LiveRagPipelineSection } from './components/LiveRagPipelineSection';
-import { QuangTriHeritageSection } from './components/QuangTriHeritageSection';
 import { ShowcaseProjectsSection } from './components/ShowcaseProjectsSection';
 import { StudioNavbar } from './components/StudioNavbar';
 import { Language } from './data/profileData';
 import { spatialStore } from './lib/spatialStore';
 import { StudioSceneCanvas } from './three/StudioSceneCanvas';
 
-function computeSectionFocus(id: string): number {
+function computeViewportCoverage(id: string): number {
   const el = document.getElementById(id);
   if (!el) return 0;
   const rect = el.getBoundingClientRect();
   const vh = window.innerHeight || 1;
-  const center = rect.top + rect.height * 0.5;
-  const dist = Math.abs(center - vh * 0.5);
-  const maxSpan = vh * 0.65 + rect.height * 0.25;
-  const raw = Math.max(0, 1 - dist / maxSpan);
-  const sharpened = Math.max(0, (raw - 0.28) / 0.72);
-  return sharpened * sharpened * (3 - 2 * sharpened);
+  const visible = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+  const coverage = visible / Math.min(vh, Math.max(1, rect.height));
+  const t = Math.max(0, Math.min(1, (coverage - 0.18) / 0.45));
+  return t * t * (3 - 2 * t);
 }
 
 export function App() {
@@ -45,12 +42,10 @@ export function App() {
       );
       spatialStore.setScrollProgress(window.scrollY / maxScroll);
 
-      // Pure DOM-measured stage weights prevent overlapping hero sculptures across viewports
-      const rawHero = window.scrollY < 160 ? 1 : computeSectionFocus('top');
-      const rawSentinel = computeSectionFocus('ai-sentinel');
-      const heroW = rawHero >= rawSentinel ? rawHero : 0;
-      const sentinelW = rawSentinel > rawHero ? rawSentinel : 0;
-      const projectsW = computeSectionFocus('projects');
+      const sentinelW = computeViewportCoverage('about');
+      const rawHero = window.scrollY < 140 ? 1 : computeViewportCoverage('top');
+      const heroW = rawHero * (1 - sentinelW);
+      const projectsW = computeViewportCoverage('projects') * (1 - sentinelW);
 
       spatialStore.setStageWeights(heroW, sentinelW, projectsW);
     };
@@ -80,7 +75,7 @@ export function App() {
 
     const ctx = gsap.context(() => {
       if (!prefersReduced) {
-        gsap.from('main > section:not(#hometown), main > div > section:not(#hometown)', {
+        gsap.from('main > section:not(#about), main > div > section:not(#about)', {
           opacity: 0,
           y: 20,
           duration: 0.7,
@@ -118,9 +113,8 @@ export function App() {
 
       <main id="main" className="relative z-10">
         <HeroStudioSection lang={lang} />
-        <AiSentinelStageSection lang={lang} />
         <AboutExpertiseSection lang={lang} />
-        <QuangTriHeritageSection lang={lang} />
+        <EngineeringArsenalSection lang={lang} />
         <LiveRagPipelineSection lang={lang} />
         <ShowcaseProjectsSection
           lang={lang}

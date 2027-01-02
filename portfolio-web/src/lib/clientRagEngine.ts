@@ -1,4 +1,4 @@
-import { Language, OWNER_PROFILE, PROJECT_CLUSTERS } from '../data/profileData';
+import { Language, OWNER_PROFILE, PERSONAL_PHOTOS, PROJECT_CLUSTERS } from '../data/profileData';
 
 const VECTOR_DIM = 96;
 const CONCEPT_DIMS = 32;
@@ -128,16 +128,16 @@ const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
     projectIndex: 2,
     clusterId: 'danasea-pbl6',
     clusterLabel: 'THÀNH CỔ QUẢNG TRỊ',
-    image: OWNER_PROFILE.citadelImage,
-    sourceName: 'Quảng Trị · Quê hương',
-    sourceUrl: '#hometown',
-    keywords: ['quang tri', 'thanh co', 'que huong', 'que quan', 'hometown', 'citadel', 'hoa dang', 'vauban'],
+    image: PERSONAL_PHOTOS[0]!.src,
+    sourceName: 'Quảng Trị · Giới thiệu Bản thân',
+    sourceUrl: '#about',
+    keywords: ['quang tri', 'thanh co', 'que huong', 'que quan', 'hometown', 'citadel'],
     title: {
       vi: 'Quê quán: Thành cổ Quảng Trị — Cội nguồn bản lĩnh bền bỉ',
       en: 'Hometown: Quang Tri Ancient Citadel — Roots of Resilience',
     },
     content: {
-      vi: 'Quê hương tại Thành cổ Quảng Trị, mảnh đất anh hùng bên dòng Thạch Hãn — nơi hun đúc tinh thần kỷ luật, bền bỉ và khát vọng cống hiến trong từng hệ thống AI.',
+      vi: 'Quê hương tại Thành cổ Quảng Trị, mảnh đất giàu truyền thống kiên cường — nơi hun đúc tinh thần kỷ luật, bền bỉ và khát vọng cống hiến trong từng hệ thống AI.',
       en: 'Hailing from Quang Tri Ancient Citadel, Vietnam — a historic hometown of courage and resilience that shapes his relentless engineering work ethic.',
     },
   },

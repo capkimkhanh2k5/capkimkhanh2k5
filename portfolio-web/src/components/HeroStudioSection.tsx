@@ -69,8 +69,8 @@ export function HeroStudioSection({ lang }: HeroStudioSectionProps) {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <a href="#ai-sentinel" className="btn-primary gap-2 text-sm">
-            <span>{lang === 'vi' ? 'Đánh thức Trợ lý AI 3D' : 'Awaken 3D AI Sentinel'}</span>
+          <a href="#about" className="btn-primary gap-2 text-sm">
+            <span>{lang === 'vi' ? 'Gặp AI 3D & Hồ sơ' : 'Meet 3D AI & Profile'}</span>
             <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
           </a>
 

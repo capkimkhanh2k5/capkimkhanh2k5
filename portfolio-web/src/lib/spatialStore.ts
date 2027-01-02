@@ -1,4 +1,5 @@
 export type AiSentinelMode = 'perceive' | 'scan' | 'explode';
+export type AiFocusZone = 'photo' | 'story';
 
 type StateListener = () => void;
 
@@ -15,14 +16,11 @@ class SpatialStore {
   isDragging = false;
   isDeconstructed = false;
   aiMode: AiSentinelMode = 'perceive';
+  aiFocusZone: AiFocusZone = 'photo';
   activeProjectIndex = 0;
   activePhotoIndex = 0;
-  citadelViewIndex = 0;
-  citadelProgress = 0;
-  citadelLookYaw = 0;
-  citadelLookPitch = 0;
-  citadelBurstTimestamp = 0;
-  citadelGratitudeCount = 81;
+  activeRagStage = -1;
+  photoSwitchTimestamp = 0;
   ragPulseTimestamp = 0;
   robotWaveTimestamp = 0;
   ragSurgeTimestamp = 0;
@@ -55,6 +53,12 @@ class SpatialStore {
     this.emit();
   }
 
+  setAiFocusZone(zone: AiFocusZone) {
+    if (this.aiFocusZone === zone) return;
+    this.aiFocusZone = zone;
+    this.emit();
+  }
+
   triggerRobotWave() {
     this.aiMode = 'scan';
     this.robotWaveTimestamp = performance.now();
@@ -79,33 +83,17 @@ class SpatialStore {
   }
 
   setActivePhotoIndex(index: number) {
-    this.activePhotoIndex = index;
+    const safeIdx = Math.max(0, Math.min(3, index));
+    this.activePhotoIndex = safeIdx;
+    this.photoSwitchTimestamp = performance.now();
+    this.aiFocusZone = 'photo';
     this.emit();
   }
 
-  setCitadelViewIndex(index: number) {
-    this.citadelViewIndex = index;
-    this.emit();
-  }
-
-  setCitadelProgress(p: number) {
-    this.citadelProgress = Math.min(1, Math.max(0, p));
-  }
-
-  addCitadelLookDelta(dYaw: number, dPitch: number) {
-    this.citadelLookYaw = Math.max(-1.15, Math.min(1.15, this.citadelLookYaw + dYaw));
-    this.citadelLookPitch = Math.max(-0.32, Math.min(0.42, this.citadelLookPitch + dPitch));
-  }
-
-  resetCitadelLook() {
-    this.citadelLookYaw = 0;
-    this.citadelLookPitch = 0;
-    this.emit();
-  }
-
-  triggerCitadelLanternBurst() {
-    this.citadelBurstTimestamp = performance.now();
-    this.citadelGratitudeCount += 9;
+  setActiveRagStage(stage: number) {
+    const safeStage = Math.max(-1, Math.min(3, stage));
+    this.activeRagStage = safeStage;
+    this.ragSurgeTimestamp = performance.now();
     this.emit();
   }
 
