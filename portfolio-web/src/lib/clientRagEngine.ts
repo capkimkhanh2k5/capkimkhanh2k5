@@ -1,4 +1,4 @@
-import { Language, PROJECT_CLUSTERS } from '../data/profileData';
+import { Language, OWNER_PROFILE, PROJECT_CLUSTERS } from '../data/profileData';
 
 const VECTOR_DIM = 96;
 const CONCEPT_DIMS = 32;
@@ -41,13 +41,14 @@ const CONCEPT_GROUPS: string[][] = [
   ['danasea', 'pbl6', 'tourism', 'marine', 'booking', 'du', 'lich', 'bien', 'da', 'nang', 'clean', 'architecture'],
   ['jobio', 'recruitment', 'talent', 'ats', 'candidate', 'tuyen', 'dung', 'ung', 'vien', 'django'],
   ['lap3t', 'ecommerce', 'laptop', 'retail', 'order', 'inventory', 'ban', 'le', 'don', 'hang', 'ton', 'kho'],
-  ['fastapi', 'python', 'pytorch', 'tensorflow', 'ml', 'ai', 'model', 'llm'],
+  ['fastapi', 'python', 'pytorch', 'tensorflow', 'ml', 'ai', 'model', 'llm', 'team', 'lead'],
   ['java', 'spring', 'boot', 'mysql', 'postgresql', 'postgres', 'mongodb', 'redis', 'database', 'sql'],
   ['react', 'nextjs', 'typescript', 'three', 'webgl', 'frontend', 'ui', '3d'],
   ['docker', 'gcp', 'cloud', 'firebase', 'nginx', 'github', 'actions', 'linux', 'devops', 'infra'],
-  ['dut', 'bach', 'khoa', 'university', 'education', 'hoc', 'van', 'truong', 'dai', 'hoc', 'sinh', 'vien'],
+  ['dut', 'bach', 'khoa', 'university', 'education', 'hoc', 'van', 'truong', '2005', '2027', 'tot', 'nghiep'],
   ['english', 'toeic', '865', 'cefr', 'c1', 'vietnamese', 'language', 'ngoai', 'ngu', 'tieng', 'anh'],
-  ['contact', 'email', 'hire', 'cv', 'gmail', 'github', 'lien', 'he', 'tuyen', 'capkimkhanh'],
+  ['quang', 'tri', 'thanh', 'co', 'que', 'huong', 'hometown', 'citadel', 'motto', 'khau', 'hieu', 'hard'],
+  ['contact', 'email', 'facebook', 'capkhanhs', 'gmail', 'github', 'lien', 'he', 'tuyen', 'capkimkhanh'],
 ];
 
 const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
@@ -59,14 +60,14 @@ const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
     image: PROJECT_CLUSTERS[0]!.image,
     sourceName: 'github.com/capkimkhanh2k5/TRADE_RAG',
     sourceUrl: 'https://github.com/capkimkhanh2k5/TRADE_RAG',
-    keywords: ['trade', 'rag', 'erp', 'erpnext', 'supply chain', 'logistics', 'fastapi', 'python', 'chuoi cung ung', 'chung tu'],
+    keywords: ['trade', 'rag', 'erp', 'erpnext', 'supply chain', 'logistics', 'fastapi', 'python', 'team lead', 'devops'],
     title: {
       vi: 'TRADE RAG — Tích hợp RAG vào ERPNext cho Chuỗi cung ứng',
       en: 'TRADE RAG — ERPNext Supply-Chain RAG Pipeline',
     },
     content: {
-      vi: 'Hệ thống RAG xây dựng trên Python & FastAPI kết nối trực tiếp với ERPNext, tự động phân mảnh và truy vấn chứng từ thương mại, rút ngắn thời gian tra cứu vận hành chuỗi cung ứng.',
-      en: 'Python & FastAPI RAG engine integrated with ERPNext to index supply-chain documentation and automate high-precision logistics document queries.',
+      vi: 'Đảm nhận Team Lead, AI Engineer, Backend và DevOps cho hệ thống RAG kết nối trực tiếp ERPNext trên Python & FastAPI giúp tự động hóa tra cứu chứng từ chuỗi cung ứng.',
+      en: 'Served as Team Lead, AI Engineer, Backend, and DevOps for this Python/FastAPI RAG engine integrated directly with ERPNext for supply-chain retrieval.',
     },
   },
   {
@@ -77,14 +78,14 @@ const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
     image: PROJECT_CLUSTERS[1]!.image,
     sourceName: 'github.com/capkimkhanh2k5/RagDraftingAI',
     sourceUrl: 'https://github.com/capkimkhanh2k5/RagDraftingAI',
-    keywords: ['ragdraftingai', 'legal', 'drafting', 'ai agent', 'autonomous', 'phap ly', 'soan thao', 'van ban', 'fastapi'],
+    keywords: ['ragdraftingai', 'legal', 'drafting', 'ai agent', 'autonomous', 'phap ly', 'soan thao', 'fastapi', 'team lead'],
     title: {
       vi: 'RagDraftingAI — Autonomous AI Agent soạn thảo văn bản pháp lý',
       en: 'RagDraftingAI — Autonomous Legal Drafting AI Agent',
     },
     content: {
-      vi: 'AI Agent tự hành kết hợp truy xuất RAG để đối chiếu điều khoản quy chuẩn và xuất bản thảo văn bản pháp lý chuẩn hóa định dạng thông qua backend FastAPI.',
-      en: 'Autonomous AI Agent pairing statutory RAG retrieval with structured formatting workflows over FastAPI to draft compliant legal documents.',
+      vi: 'Phụ trách Team Lead, AI, Backend và DevOps cho tác tử AI tự hành kết hợp truy xuất RAG nhằm đối chiếu quy chuẩn và soạn thảo văn bản pháp lý chuẩn hóa.',
+      en: 'Led Team Lead, AI, Backend, and DevOps execution for an autonomous AI Agent combining statutory RAG grounding with FastAPI legal document drafting.',
     },
   },
   {
@@ -95,14 +96,14 @@ const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
     image: PROJECT_CLUSTERS[2]!.image,
     sourceName: 'github.com/capkimkhanh2k5/PBL6_HTTT',
     sourceUrl: 'https://github.com/capkimkhanh2k5/PBL6_HTTT',
-    keywords: ['danasea', 'pbl6', 'clean architecture', 'spring boot', 'java', 'mysql', 'react', 'tourism', 'du lich', 'da nang'],
+    keywords: ['danasea', 'pbl6', 'clean architecture', 'spring boot', 'java', 'mysql', 'react', 'tourism', 'da nang'],
     title: {
       vi: 'DANASEA · PBL6 — Clean Architecture & AI Agent tại Đà Nẵng',
       en: 'DANASEA · PBL6 — Clean Architecture & AI Travel Agent',
     },
     content: {
-      vi: 'Nền tảng đặt dịch vụ du lịch biển Đà Nẵng phát triển theo Clean Architecture với Java Spring Boot, React, MySQL và tích hợp AI Agent tư vấn hành trình.',
-      en: 'Da Nang marine tourism booking platform architected with Clean Architecture in Java Spring Boot, React, and MySQL with an integrated AI Agent.',
+      vi: 'Giữ vai trò Team Lead, AI Engineer, Backend và DevOps xây dựng nền tảng du lịch biển Đà Nẵng theo Clean Architecture với Java Spring Boot, React, MySQL và AI Agent.',
+      en: 'Led the team across AI, Backend, and DevOps to build a Clean-Architecture Da Nang marine tourism platform on Java Spring Boot, React, MySQL, and AI Agent.',
     },
   },
   {
@@ -119,8 +120,8 @@ const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       en: 'JOBIO — Intelligent Recruitment & Talent Platform',
     },
     content: {
-      vi: 'Nền tảng theo dõi hồ sơ ứng viên và quy trình tuyển dụng xây dựng trên Python/Django, React và PostgreSQL.',
-      en: 'Intelligent recruitment and candidate tracking platform powered by Python/Django, React, and PostgreSQL.',
+      vi: 'Team Lead kiêm AI Engineer, Backend & DevOps phát triển nền tảng tuyển dụng và theo dõi hồ sơ ứng viên trên Python/Django, React và PostgreSQL.',
+      en: 'Led AI, Backend, and DevOps delivery for an intelligent recruitment and ATS platform built on Python/Django, React, and PostgreSQL.',
     },
   },
   {
@@ -137,80 +138,80 @@ const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       en: 'Lap3T E-Commerce — Laptop Retail & Order Engine',
     },
     content: {
-      vi: 'Hệ thống thương mại điện tử bán lẻ laptop xử lý luồng đặt hàng và đồng bộ tồn kho chính xác trên nền Java Spring Boot và MySQL.',
-      en: 'Laptop retail e-commerce system implementing transactional order workflows and SKU inventory management on Java Spring Boot and MySQL.',
+      vi: 'Đảm nhiệm Team Lead, Backend & DevOps cho hệ thống thương mại điện tử bán lẻ laptop với quy trình đơn hàng và kiểm soát tồn kho trên Spring Boot và MySQL.',
+      en: 'Led Backend and DevOps architecture for a laptop retail e-commerce platform with transactional order workflows on Java Spring Boot and MySQL.',
     },
   },
   {
-    id: 'chunk-ai-stack',
-    projectIndex: 1,
-    clusterId: 'rag-drafting-ai',
-    clusterLabel: 'AI & DATA CORE',
-    image: './images/hero-ai-architect.png',
-    sourceName: 'github.com/capkimkhanh2k5',
-    sourceUrl: 'https://github.com/capkimkhanh2k5',
-    keywords: ['pytorch', 'tensorflow', 'rag', 'ai agent', 'python', 'fastapi', 'ml', 'deep learning', 'model', 'ky nang'],
-    title: {
-      vi: 'Năng lực Lõi AI, RAG & Backend Production',
-      en: 'Core AI, RAG & Production Backend Stack',
-    },
-    content: {
-      vi: 'Thành thạo PyTorch, TensorFlow, thiết kế RAG & Autonomous AI Agent, đồng thời triển khai API hiệu năng cao với FastAPI, Django và Spring Boot.',
-      en: 'Experienced in PyTorch, TensorFlow, RAG retrieval, and Autonomous AI Agents integrated directly with FastAPI, Django, and Spring Boot APIs.',
-    },
-  },
-  {
-    id: 'chunk-infra',
+    id: 'chunk-identity-motto',
     projectIndex: 0,
     clusterId: 'trade-rag',
-    clusterLabel: 'CLOUD & INFRA',
-    image: './images/hero-ai-architect.png',
+    clusterLabel: 'CAP KIM KHANH · 2005',
+    image: OWNER_PROFILE.heroImage,
     sourceName: 'github.com/capkimkhanh2k5',
     sourceUrl: 'https://github.com/capkimkhanh2k5',
-    keywords: ['docker', 'gcp', 'google cloud', 'firebase', 'nginx', 'github actions', 'linux', 'postgres', 'redis', 'mongodb', 'devops'],
+    keywords: ['2005', '2027', 'bach khoa', 'dut', 'ai engineer', 'team lead', 'devops', 'motto', 'khau hieu', 'work so hard'],
     title: {
-      vi: 'Hạ tầng Dữ liệu & DevOps (Docker · GCP · Redis)',
-      en: 'Data Systems & Cloud DevOps Infrastructure',
+      vi: 'Cáp Kim Khánh (2005) — AI Engineer tại ĐH Bách khoa Đà Nẵng',
+      en: 'Cap Kim Khanh (2005) — AI Engineer at DUT, Class of 2027',
     },
     content: {
-      vi: 'Vận hành cơ sở dữ liệu PostgreSQL, MongoDB, Redis, MySQL và đóng gói triển khai trên Docker, Google Cloud Platform (GCP), Firebase, Nginx và GitHub Actions.',
-      en: 'Production persistence across PostgreSQL, MongoDB, Redis, and MySQL deployed via Docker, GCP, Firebase, Nginx, and GitHub Actions.',
+      vi: `Sinh năm 2005, theo học AI Engineer tại Trường Đại học Bách khoa - Đại học Đà Nẵng (dự kiến tốt nghiệp 2027). Giữ vai trò Team Lead, AI Engineer, Backend & DevOps với phương châm: "${OWNER_PROFILE.motto}"`,
+      en: `Born in 2005, AI Engineer student at Da Nang University of Science and Technology (DUT, expected graduation 2027). Works end-to-end as Team Lead, AI Engineer, Backend & DevOps under the motto: "${OWNER_PROFILE.motto}"`,
     },
   },
   {
-    id: 'chunk-education-language',
+    id: 'chunk-quang-tri',
     projectIndex: 2,
     clusterId: 'danasea-pbl6',
-    clusterLabel: 'DUT · CREDENTIALS',
-    image: './images/hero-ai-architect.png',
-    sourceName: 'DUT · TOEIC 865 / C1',
-    sourceUrl: 'mailto:capkimkhanh@gmail.com',
-    keywords: ['bach khoa', 'da nang', 'dut', 'university', 'truong', 'hoc van', 'toeic', '865', 'cefr', 'c1', 'english', 'tieng anh'],
+    clusterLabel: 'THÀNH CỔ QUẢNG TRỊ',
+    image: OWNER_PROFILE.citadelImage,
+    sourceName: 'Quảng Trị · Quê hương',
+    sourceUrl: '#hometown',
+    keywords: ['quang tri', 'thanh co', 'que huong', 'que quan', 'hometown', 'citadel', 'hoa dang', 'vauban'],
     title: {
-      vi: 'Trường ĐH Bách khoa Đà Nẵng (DUT) & Chứng chỉ TOEIC 865 (C1)',
-      en: 'Da Nang University of Science & Technology (DUT) · TOEIC 865',
+      vi: 'Quê quán: Thành cổ Quảng Trị — Cội nguồn bản lĩnh bền bỉ',
+      en: 'Hometown: Quang Tri Ancient Citadel — Roots of Resilience',
     },
     content: {
-      vi: 'Theo học tại Trường Đại học Bách khoa - Đại học Đà Nẵng (DUT). Tiếng Việt bản ngữ và Tiếng Anh chuyên môn trình độ CEFR C1 (TOEIC 865/990).',
-      en: 'Trained at Da Nang University of Science and Technology (DUT). Native Vietnamese speaker with CEFR C1 professional English proficiency (TOEIC 865/990).',
+      vi: 'Quê hương tại Thành cổ Quảng Trị, mảnh đất anh hùng bên dòng Thạch Hãn — nơi hun đúc tinh thần kỷ luật, bền bỉ và khát vọng cống hiến trong từng hệ thống AI.',
+      en: 'Hailing from Quang Tri Ancient Citadel, Vietnam — a historic hometown of courage and resilience that shapes his relentless engineering work ethic.',
+    },
+  },
+  {
+    id: 'chunk-language',
+    projectIndex: 2,
+    clusterId: 'danasea-pbl6',
+    clusterLabel: 'DUT · TOEIC 865',
+    image: OWNER_PROFILE.heroImage,
+    sourceName: 'DUT · TOEIC 865 / C1',
+    sourceUrl: 'mailto:capkimkhanh@gmail.com',
+    keywords: ['toeic', '865', 'cefr', 'c1', 'english', 'tieng anh', 'ngoai ngu'],
+    title: {
+      vi: 'Trình độ Ngoại ngữ — Tiếng Việt Bản ngữ & TOEIC 865 (CEFR C1)',
+      en: 'Language Proficiency — Native Vietnamese & TOEIC 865 (CEFR C1)',
+    },
+    content: {
+      vi: 'Sử dụng Tiếng Việt bản ngữ và Tiếng Anh chuyên môn trình độ CEFR C1 (TOEIC 865/990), sẵn sàng làm việc trực tiếp trong các dự án công nghệ quốc tế.',
+      en: 'Native Vietnamese speaker with CEFR C1 professional English proficiency (TOEIC 865/990), ready for global engineering collaboration.',
     },
   },
   {
     id: 'chunk-contact',
     projectIndex: 0,
     clusterId: 'trade-rag',
-    clusterLabel: 'CONTACT SIGNAL',
-    image: './images/hero-ai-architect.png',
-    sourceName: 'capkimkhanh@gmail.com',
-    sourceUrl: 'mailto:capkimkhanh@gmail.com',
-    keywords: ['contact', 'email', 'hire', 'cv', 'gmail', 'github', 'lien he', 'tuyen dung', 'phong van', 'cap kim khanh'],
+    clusterLabel: 'LIÊN HỆ TRỰC TIẾP',
+    image: OWNER_PROFILE.heroImage,
+    sourceName: 'facebook.com/capkhanhs',
+    sourceUrl: OWNER_PROFILE.facebookUrl,
+    keywords: ['contact', 'email', 'facebook', 'capkhanhs', 'gmail', 'github', 'lien he', 'cap kim khanh'],
     title: {
-      vi: 'Thông tin Liên hệ Trực tiếp — Cáp Kim Khánh',
-      en: 'Direct Contact & Collaboration Channels',
+      vi: 'Liên hệ Cáp Kim Khánh — Email, GitHub & Facebook',
+      en: 'Connect with Cap Kim Khanh — Email, GitHub & Facebook',
     },
     content: {
-      vi: 'Liên hệ hợp tác hoặc phỏng vấn qua email capkimkhanh@gmail.com hoặc xem toàn bộ mã nguồn tại github.com/capkimkhanh2k5 (Đà Nẵng, Việt Nam).',
-      en: 'Available for Software & AI Engineering opportunities via capkimkhanh@gmail.com or github.com/capkimkhanh2k5 (based in Da Nang, Vietnam).',
+      vi: 'Kết nối qua email capkimkhanh@gmail.com, Facebook facebook.com/capkhanhs hoặc xem toàn bộ mã nguồn tại github.com/capkimkhanh2k5.',
+      en: 'Reach out directly via capkimkhanh@gmail.com, Facebook (facebook.com/capkhanhs), or GitHub (github.com/capkimkhanh2k5).',
     },
   },
 ];
@@ -308,17 +309,17 @@ export const QUICK_RAG_QUERIES: { id: string; query: { vi: string; en: string } 
     },
   },
   {
-    id: 'q-backend-clean',
+    id: 'q-quang-tri',
     query: {
-      vi: 'Kinh nghiệm Java Spring Boot, Clean Architecture và FastAPI?',
-      en: 'What is his backend stack across Spring Boot, Django, and FastAPI?',
+      vi: 'Quê hương Thành cổ Quảng Trị và phương châm làm việc của Khánh?',
+      en: 'Tell me about his Quang Tri hometown and personal motto.',
     },
   },
   {
-    id: 'q-edu-toeic',
+    id: 'q-roles-dut',
     query: {
-      vi: 'Học vấn Bách khoa Đà Nẵng và trình độ tiếng Anh TOEIC?',
-      en: 'Tell me about his DUT university background and English proficiency.',
+      vi: 'Vai trò Team Lead, Backend, DevOps và dự kiến tốt nghiệp 2027?',
+      en: 'What are his roles across projects and DUT 2027 graduation?',
     },
   },
 ];
@@ -339,12 +340,12 @@ export function queryClientRag(userQuery: string, _lang: Language): RagQueryResu
 
   const synthesizedVi =
     secondary && secondary.similarity > 0.28
-      ? `${primary.chunk.content.vi} Ngoài ra, hồ sơ còn nổi bật với: ${secondary.chunk.content.vi}`
+      ? `${primary.chunk.content.vi} Ngoài ra: ${secondary.chunk.content.vi}`
       : primary.chunk.content.vi;
 
   const synthesizedEn =
     secondary && secondary.similarity > 0.28
-      ? `${primary.chunk.content.en} Related capability: ${secondary.chunk.content.en}`
+      ? `${primary.chunk.content.en} Additionally: ${secondary.chunk.content.en}`
       : primary.chunk.content.en;
 
   const elapsed = Math.max(0.3, Number((performance.now() - start).toFixed(2)));

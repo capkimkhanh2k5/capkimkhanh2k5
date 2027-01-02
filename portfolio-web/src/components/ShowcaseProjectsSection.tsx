@@ -1,5 +1,5 @@
 import type { KeyboardEvent } from 'react';
-import { ExternalLink, Layers } from 'lucide-react';
+import { ExternalLink, Layers, ShieldCheck } from 'lucide-react';
 import { Language, PROJECT_CLUSTERS } from '../data/profileData';
 import { spatialStore } from '../lib/spatialStore';
 
@@ -56,12 +56,12 @@ export function ShowcaseProjectsSection({
         </h2>
         <p className="mt-3 max-w-[58ch] text-base leading-relaxed text-[#666057]">
           {lang === 'vi'
-            ? 'Chọn từng dự án bên dưới để lật khung trưng bày vàng 3D tương tác và xem kiến trúc xử lý dữ liệu.'
-            : 'Select any project below to rotate the floating 3D gold monolith and inspect its execution architecture.'}
+            ? 'Ở tất cả 5 dự án dưới đây, tôi đảm nhận trọn vẹn Team Lead, AI Engineer, Backend và DevOps. Chọn từng dự án để xoay khung vàng 3D.'
+            : 'Across all 5 flagship projects below, I served as Team Lead, AI Engineer, Backend, and DevOps. Select any card to spin the 3D gold monolith.'}
         </p>
       </div>
 
-      {/* Interactive 5-Project Image Filmstrip (shows all 5 bespoke artworks immediately) */}
+      {/* Interactive 5-Project Image Filmstrip */}
       <div
         className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
         role="tablist"
@@ -116,13 +116,15 @@ export function ShowcaseProjectsSection({
           </div>
 
           <div>
-            <span className="text-xs font-bold tracking-[0.14em] uppercase text-[#976B1B]">
-              {activeProject.code} · {activeProject.category[lang]}
-            </span>
-            <h3 className="mt-2 font-display-title text-2xl font-bold text-[#1C1A17] sm:text-3xl">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F1EA] px-3 py-1 text-[11px] font-bold tracking-wider uppercase text-[#976B1B]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#C79738]" aria-hidden="true" />
+              <span>{activeProject.roleBadge}</span>
+            </div>
+
+            <h3 className="mt-3 font-display-title text-2xl font-bold text-[#1C1A17] sm:text-3xl">
               {activeProject.name}
             </h3>
-            <p className="mt-3 max-w-[55ch] text-sm leading-relaxed text-[#666057]">
+            <p className="mt-2 max-w-[55ch] text-sm leading-relaxed text-[#666057]">
               {activeProject.summary[lang]}
             </p>
             <p className="mt-2 max-w-[55ch] text-xs leading-relaxed text-[#666057]">

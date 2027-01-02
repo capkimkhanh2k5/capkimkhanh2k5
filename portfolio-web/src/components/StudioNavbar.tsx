@@ -8,8 +8,9 @@ interface StudioNavbarProps {
 
 const NAV_LINKS: { href: string; label: { vi: string; en: string } }[] = [
   { href: '#about', label: { vi: 'Giới thiệu', en: 'About' } },
-  { href: '#projects', label: { vi: 'Dự án 3D', en: 'Projects' } },
-  { href: '#ai-assistant', label: { vi: 'Hỏi AI', en: 'Ask AI' } },
+  { href: '#hometown', label: { vi: 'Quảng Trị', en: 'Heritage' } },
+  { href: '#rag-engine', label: { vi: 'RAG 3D', en: 'RAG 3D' } },
+  { href: '#projects', label: { vi: 'Dự án', en: 'Projects' } },
   { href: '#contact', label: { vi: 'Liên hệ', en: 'Contact' } },
 ];
 
@@ -35,12 +36,12 @@ export function StudioNavbar({ lang, onToggleLang }: StudioNavbarProps) {
           <span>{lang === 'vi' ? 'Cáp Kim Khánh' : 'Cap Kim Khanh'}</span>
         </a>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-2 whitespace-nowrap md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 whitespace-nowrap md:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-normal text-[#666057] transition-colors duration-200 hover:bg-[#F4F1EA] hover:text-[#1C1A17]"
+              className="inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-normal text-[#666057] transition-colors duration-200 hover:bg-[#F4F1EA] hover:text-[#1C1A17]"
             >
               {link.label[lang]}
             </a>

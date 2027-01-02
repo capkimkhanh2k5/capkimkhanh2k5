@@ -62,8 +62,8 @@ export function SpatialProjectMonolith() {
     const scroll = spatialStore.scrollProgress;
     const isMobile = size.width < 768;
 
-    // Visible primarily during the Projects Showcase zone (scroll ~ 0.42 .. 0.84)
-    const inView = scroll > 0.40 && scroll < 0.85;
+    // Visible primarily during the Projects Showcase zone (scroll ~ 0.58 .. 0.86)
+    const inView = scroll > 0.58 && scroll < 0.86;
     if (lastIdxRef.current !== activeIdx) {
       lastIdxRef.current = activeIdx;
       flipPulseRef.current = Math.PI * 2;

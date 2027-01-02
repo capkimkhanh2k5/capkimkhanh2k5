@@ -34,6 +34,7 @@ export function AiSpotlightAndContactSection({
     setResult(res);
     onSelectProjectIndex(res.topProjectIndex);
     spatialStore.setActiveProjectIndex(res.topProjectIndex);
+    spatialStore.triggerRagSurge();
   };
 
   const handleSubmit = (ev: FormEvent) => {
@@ -71,7 +72,7 @@ export function AiSpotlightAndContactSection({
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-16 pb-20 sm:px-8 lg:px-12">
+    <div className="mx-auto max-w-7xl px-5 pt-12 pb-20 sm:px-8 lg:px-12">
       {/* Part A: Luminous AI Profile Spotlight */}
       <section id="ai-assistant" className="scroll-mt-24 py-12">
         <div className="luxury-surface max-w-3xl rounded-3xl p-6 sm:p-10">
@@ -119,13 +120,13 @@ export function AiSpotlightAndContactSection({
                 onChange={(ev) => setQueryText(ev.target.value)}
                 aria-label={
                   lang === 'vi'
-                    ? 'Đặt câu hỏi về TRADE RAG, RagDraftingAI, Spring Boot hoặc học vấn'
-                    : 'Ask about TRADE RAG, RagDraftingAI, Spring Boot, or education'
+                    ? 'Đặt câu hỏi về TRADE RAG, RagDraftingAI, Thành cổ Quảng Trị hoặc Bách khoa Đà Nẵng'
+                    : 'Ask about TRADE RAG, RagDraftingAI, Quang Tri, or DUT'
                 }
                 placeholder={
                   lang === 'vi'
-                    ? 'Ví dụ: TRADE RAG, RagDraftingAI, Spring Boot, TOEIC...'
-                    : 'Try: TRADE RAG, RagDraftingAI, Spring Boot, TOEIC...'
+                    ? 'Ví dụ: TRADE RAG, Quảng Trị, Team Lead, 2027...'
+                    : 'Try: TRADE RAG, Quang Tri, Team Lead, 2027...'
                 }
                 className="min-h-12 w-full rounded-full border border-[#E6DFCE] bg-[#FCFBF7] pr-5 pl-11 text-sm text-[#1C1A17] placeholder:text-[#666057]/70 focus:border-[#C79738] focus:outline-none"
               />
@@ -174,7 +175,7 @@ export function AiSpotlightAndContactSection({
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1fr]">
           <div>
             <p className="font-display-title text-xs font-bold tracking-[0.16em] uppercase text-[#976B1B]">
-              {lang === 'vi' ? 'LIÊN HỆ & HỢP TÁC' : 'CONNECT & COLLABORATE'}
+              {lang === 'vi' ? 'LIÊN HỆ & KẾT NỐI' : 'CONNECT & COLLABORATE'}
             </p>
             <h2 className="section-headline mt-3 font-bold text-[#1C1A17]">
               {lang === 'vi' ? (
@@ -195,8 +196,8 @@ export function AiSpotlightAndContactSection({
             </h2>
             <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-[#666057]">
               {lang === 'vi'
-                ? 'Sinh viên / Kỹ sư từ Trường Đại học Bách khoa - Đại học Đà Nẵng (DUT). Luôn cởi mở trao đổi về cơ hội Software & AI Engineer và các dự án kiến trúc hệ thống.'
-                : 'Software & AI Engineer from Da Nang University of Science and Technology (DUT). Open to engineering opportunities, AI architecture consulting, and technical collaboration.'}
+                ? 'Sinh năm 2005 · Quê hương Quảng Trị · Theo học AI Engineer tại Trường Đại học Bách khoa Đà Nẵng (dự kiến tốt nghiệp 2027). Sẵn sàng trao đổi về dự án AI, Backend và DevOps.'
+                : 'Born 2005 · From Quang Tri · AI Engineer at DUT Da Nang (graduating 2027). Open to AI, Backend, DevOps, and technical leadership collaboration.'}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -226,6 +227,16 @@ export function AiSpotlightAndContactSection({
               </button>
 
               <a
+                href={OWNER_PROFILE.facebookUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="btn-secondary gap-2 text-xs"
+              >
+                <span>Facebook</span>
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+
+              <a
                 href={OWNER_PROFILE.githubUrl}
                 target="_blank"
                 rel="noreferrer noopener"
@@ -240,9 +251,12 @@ export function AiSpotlightAndContactSection({
           <div className="luxury-surface flex flex-col justify-between rounded-3xl p-6 sm:p-8">
             <div>
               <h3 className="font-display-title text-lg font-bold text-[#1C1A17]">
-                {lang === 'vi' ? 'Hồ sơ Học vấn & Ngoại ngữ' : 'Academic & Language Profile'}
+                {lang === 'vi' ? 'Thông tin Học vấn & Ngôn ngữ' : 'Education & Language Profile'}
               </h3>
-              <p className="mt-1 text-sm text-[#666057]">{OWNER_PROFILE.university[lang]}</p>
+              <p className="mt-1 text-sm text-[#666057]">
+                {OWNER_PROFILE.university[lang]} ·{' '}
+                {lang === 'vi' ? 'Dự kiến tốt nghiệp 2027' : 'Expected 2027'}
+              </p>
 
               <div className="mt-6 space-y-4">
                 {OWNER_PROFILE.languages.map((item) => (
@@ -263,7 +277,7 @@ export function AiSpotlightAndContactSection({
             </div>
 
             <footer className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-[#E6DFCE] pt-4 text-xs text-[#666057]">
-              <span>© 2027 Cáp Kim Khánh · DUT</span>
+              <span>© 2027 Cáp Kim Khánh · DUT · Quảng Trị</span>
               <span className="font-bold text-[#976B1B]">
                 Certified TOEIC 865 (CEFR C1)
               </span>

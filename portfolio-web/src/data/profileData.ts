@@ -5,11 +5,20 @@ export interface LocalizedText {
   en: string;
 }
 
+export interface PersonalPhoto {
+  id: string;
+  src: string;
+  objectPosition: string;
+  tag: LocalizedText;
+  caption: LocalizedText;
+}
+
 export interface ProjectCluster {
   id: string;
   code: string;
   name: string;
   image: string;
+  roleBadge: string;
   category: LocalizedText;
   summary: LocalizedText;
   architectureNote: LocalizedText;
@@ -40,21 +49,31 @@ export const OWNER_PROFILE = {
   handle: 'capkimkhanh2k5',
   fullName: 'Cap Kim Khanh',
   fullNameVi: 'Cáp Kim Khánh',
+  birthYear: '2005',
+  expectedGraduation: '2027',
+  motto: 'Work so hard that it would be unreasonable for you not to succeed!',
+  rolesSummary: 'Team Lead · AI Engineer · Backend · DevOps',
+  citadelImage: './images/quang-tri-citadel.png',
   heroImage: './images/hero-ai-architect.png',
   role: {
-    vi: 'Kỹ sư Phần mềm & Trí tuệ Nhân tạo',
-    en: 'Software & AI Engineer',
+    vi: 'AI Engineer · ĐH Bách khoa Đà Nẵng (DUT)',
+    en: 'AI Engineer · Da Nang University of Science and Technology',
   },
   university: {
     vi: 'Trường Đại học Bách khoa - Đại học Đà Nẵng (DUT)',
     en: 'Da Nang University of Science and Technology (DUT)',
   },
+  hometown: {
+    vi: 'Thành cổ Quảng Trị, Quảng Trị',
+    en: 'Quang Tri Ancient Citadel, Quang Tri',
+  },
   location: {
-    vi: 'Đà Nẵng, Việt Nam',
-    en: 'Da Nang, Vietnam',
+    vi: 'Quảng Trị → Đà Nẵng, Việt Nam',
+    en: 'Quang Tri → Da Nang, Vietnam',
   },
   email: 'capkimkhanh@gmail.com',
   githubUrl: 'https://github.com/capkimkhanh2k5',
+  facebookUrl: 'https://www.facebook.com/capkhanhs',
   languages: [
     {
       code: 'VI',
@@ -71,6 +90,49 @@ export const OWNER_PROFILE = {
   ],
 };
 
+export const PERSONAL_PHOTOS: PersonalPhoto[] = [
+  {
+    id: 'photo-sunrise',
+    src: './personal-photos/web/khanh-dalat-sunrise.jpg',
+    objectPosition: 'object-[48%_28%]',
+    tag: { vi: '2005 · TẦM NHÌN', en: '2005 · CLARITY' },
+    caption: {
+      vi: 'Giữ kỷ luật bền bỉ từ những giờ đầu tiên mỗi ngày để biến mục tiêu lớn thành hiện thực.',
+      en: 'Starting every morning with steady discipline and a clear roadmap for ambitious engineering.',
+    },
+  },
+  {
+    id: 'photo-dome',
+    src: './personal-photos/web/khanh-artichoke-dome.jpg',
+    objectPosition: 'object-[54%_22%]',
+    tag: { vi: 'AI ENGINEER · DUT', en: 'AI ENGINEER · DUT' },
+    caption: {
+      vi: 'Theo đuổi AI thực chiến — gắn kết mô hình thông minh với kiến trúc hệ thống vững chắc.',
+      en: 'Pursuing practical AI engineering — connecting intelligent models with resilient system architecture.',
+    },
+  },
+  {
+    id: 'photo-motion',
+    src: './personal-photos/web/khanh-street-motion.jpg',
+    objectPosition: 'object-[56%_20%]',
+    tag: { vi: 'TEAM LEAD · DEVOPS', en: 'TEAM LEAD · DEVOPS' },
+    caption: {
+      vi: 'Luôn tiến về phía trước giữa nhịp đổi mới liên tục, đảm nhận trọn vẹn từ AI đến hạ tầng.',
+      en: 'Moving with purpose through rapid technological shifts, owning delivery from AI core to DevOps.',
+    },
+  },
+  {
+    id: 'photo-horizon',
+    src: './personal-photos/web/khanh-tower-backview.jpg',
+    objectPosition: 'object-[54%_24%]',
+    tag: { vi: 'DỰ KIẾN 2027', en: 'CLASS OF 2027' },
+    caption: {
+      vi: 'Hướng tới cột mốc kỹ sư 2027 tại Bách khoa Đà Nẵng cùng khát vọng tạo sản phẩm có giá trị thật.',
+      en: 'Building toward 2027 graduation at DUT with a commitment to high-impact production software.',
+    },
+  },
+];
+
 export const EXPERTISE_PILLARS: ExpertisePillar[] = [
   {
     id: 'ai-core',
@@ -80,7 +142,7 @@ export const EXPERTISE_PILLARS: ExpertisePillar[] = [
       en: 'RAG Systems & Autonomous Agents',
     },
     description: {
-      vi: 'Thiết kế pipeline truy xuất ngữ nghĩa chính xác từ dữ liệu doanh nghiệp và điều phối AI Agent đa bước phục vụ tự động hóa nghiệp vụ.',
+      vi: 'Thiết kế pipeline RAG truy xuất ngữ nghĩa chính xác từ dữ liệu doanh nghiệp và điều phối AI Agent đa bước phục vụ tự động hóa nghiệp vụ.',
       en: 'Engineering domain-grounded semantic retrieval pipelines and multi-step Autonomous AI Agents built for real business accuracy.',
     },
     stack: ['PyTorch', 'TensorFlow', 'RAG Architecture', 'AI Agents', 'Vector Search'],
@@ -89,27 +151,27 @@ export const EXPERTISE_PILLARS: ExpertisePillar[] = [
     id: 'backend-core',
     number: '02',
     title: {
-      vi: 'Kiến trúc Backend & Sản phẩm Full-Stack',
-      en: 'Production Backend & Web Craft',
+      vi: 'Team Lead & Kiến trúc Backend Thực chiến',
+      en: 'Team Leadership & Production Backends',
     },
     description: {
-      vi: 'Đưa mô hình AI vận hành ổn định trong hệ thống lớn qua FastAPI, Django, Java Spring Boot kết hợp giao diện React & Next.js mượt mà.',
-      en: 'Turning AI prototypes into scalable services using FastAPI, Django, and Java Spring Boot paired with clean TypeScript React apps.',
+      vi: 'Dẫn dắt đội ngũ từ phân tích nghiệp vụ đến triển khai API hiệu năng cao trên FastAPI, Django, Java Spring Boot kết hợp React & Next.js.',
+      en: 'Leading cross-functional teams from architecture design to scalable APIs in FastAPI, Django, Spring Boot, React, and Next.js.',
     },
-    stack: ['Python', 'FastAPI', 'Django', 'Java Spring Boot', 'TypeScript', 'React', 'Next.js'],
+    stack: ['Team Lead', 'Python', 'FastAPI', 'Django', 'Java Spring Boot', 'TypeScript', 'React'],
   },
   {
     id: 'infra-core',
     number: '03',
     title: {
-      vi: 'Dữ liệu Đa mô hình & Hạ tầng Cloud',
-      en: 'Data Engines & Cloud Delivery',
+      vi: 'DevOps, Dữ liệu & Hạ tầng Cloud',
+      en: 'DevOps, Data & Cloud Delivery',
     },
     description: {
-      vi: 'Tổ chức dữ liệu tin cậy với PostgreSQL, MySQL, MongoDB, Redis và tự động hóa triển khai qua Docker, Google Cloud (GCP) và GitHub Actions.',
-      en: 'Reliable data modeling across PostgreSQL, MySQL, MongoDB, and Redis with containerized deployments on Docker, GCP, and Nginx.',
+      vi: 'Tổ chức dữ liệu đa mô hình trên PostgreSQL, MySQL, MongoDB, Redis và tự động hóa đóng gói, CI/CD qua Docker, Google Cloud (GCP) và Nginx.',
+      en: 'Operating multi-engine data layers across PostgreSQL, MySQL, MongoDB, and Redis with automated Docker, GCP, and Nginx pipelines.',
     },
-    stack: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Docker', 'GCP', 'Nginx'],
+    stack: ['Docker', 'GCP', 'GitHub Actions', 'Nginx', 'PostgreSQL', 'Redis', 'Linux'],
   },
 ];
 
@@ -119,6 +181,7 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
     code: '01',
     name: 'TRADE RAG',
     image: './images/project-trade-rag.png',
+    roleBadge: 'Team Lead · AI Engineer · BE · DevOps',
     category: {
       vi: 'Hệ thống RAG Chuỗi cung ứng & ERPNext',
       en: 'Enterprise Supply-Chain RAG + ERPNext',
@@ -128,8 +191,8 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
       en: 'An AI-powered RAG system integrated directly with ERPNext to optimize supply chains and automate trade document queries.',
     },
     architectureNote: {
-      vi: 'Đồng bộ chứng từ ERPNext theo thời gian thực vào kho vector và phục vụ truy vấn ngữ cảnh tốc độ cao qua FastAPI.',
-      en: 'Synchronizes live ERPNext records into semantic chunks served through a low-latency FastAPI retrieval engine.',
+      vi: 'Trực tiếp dẫn dắt và xây dựng trọn gói từ lõi truy xuất RAG trên Python/FastAPI, tích hợp ERPNext Backend đến đóng gói triển khai DevOps.',
+      en: 'Led end-to-end architecture covering FastAPI RAG pipelines, ERPNext backend integration, and containerized DevOps delivery.',
     },
     tech: ['Python', 'ERPNext', 'RAG', 'FastAPI'],
     githubUrl: 'https://github.com/capkimkhanh2k5/TRADE_RAG',
@@ -142,7 +205,7 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
       { stage: '04', label: { vi: 'Trả lời Chứng từ', en: 'Grounded Answer' }, detail: 'Verified Trade' },
     ],
     metrics: [
-      { label: { vi: 'Tích hợp lõi', en: 'Core Bridge' }, value: 'ERPNext × FastAPI' },
+      { label: { vi: 'Vai trò', en: 'Roles' }, value: 'Lead · AI · BE · DevOps' },
       { label: { vi: 'Lĩnh vực', en: 'Domain' }, value: 'Supply Chain AI' },
     ],
   },
@@ -151,6 +214,7 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
     code: '02',
     name: 'RagDraftingAI',
     image: './images/project-rag-drafting.png',
+    roleBadge: 'Team Lead · AI Engineer · BE · DevOps',
     category: {
       vi: 'AI Agent Soạn thảo Văn bản Pháp lý',
       en: 'Autonomous Legal Drafting AI Agent',
@@ -160,8 +224,8 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
       en: 'An autonomous AI Agent combining RAG retrieval with standardized formatting to draft reliable legal documents.',
     },
     architectureNote: {
-      vi: 'Tách bạch bước lập dàn ý, đối chiếu quy chuẩn pháp luật qua RAG và định dạng văn bản chuẩn xác trên backend FastAPI.',
-      en: 'Separates legal clause planning, statutory RAG grounding, and deterministic template generation inside FastAPI.',
+      vi: 'Đảm nhận vai trò Team Lead kiêm AI/Backend/DevOps: thiết kế tác tử đa bước, kho vector pháp quy và dịch vụ FastAPI bất đồng bộ.',
+      en: 'Owned Team Lead, AI, Backend, and DevOps execution: multi-step agent loop, statutory vector store, and async FastAPI delivery.',
     },
     tech: ['Python', 'RAG', 'AI Agent', 'FastAPI'],
     githubUrl: 'https://github.com/capkimkhanh2k5/RagDraftingAI',
@@ -174,7 +238,7 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
       { stage: '04', label: { vi: 'Văn bản Chuẩn hóa', en: 'Formatted Doc' }, detail: 'Standard Spec' },
     ],
     metrics: [
-      { label: { vi: 'Kiến trúc', en: 'Architecture' }, value: 'Autonomous Agent' },
+      { label: { vi: 'Vai trò', en: 'Roles' }, value: 'Lead · AI · BE · DevOps' },
       { label: { vi: 'Backend', en: 'Backend' }, value: 'FastAPI Async' },
     ],
   },
@@ -183,6 +247,7 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
     code: '03',
     name: 'DANASEA · PBL6',
     image: './images/project-danasea.png',
+    roleBadge: 'Team Lead · AI Engineer · BE · DevOps',
     category: {
       vi: 'Nền tảng Du lịch Biển & AI Agent',
       en: 'Clean-Architecture Marine Tourism + AI',
@@ -192,8 +257,8 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
       en: 'A Da Nang marine tourism booking platform engineered with Clean Architecture, Java Spring Boot, React, and AI Agent support.',
     },
     architectureNote: {
-      vi: 'Bảo vệ chặt chẽ Domain Core bằng Clean Architecture, cho phép AI Agent tư vấn lịch trình song hành cùng giao dịch đặt chỗ MySQL an toàn.',
-      en: 'Enforces Clean Architecture domain boundaries alongside transactional MySQL bookings and an AI travel concierge.',
+      vi: 'Điều phối nhóm và trực tiếp thiết kế Clean Architecture trên Spring Boot, tích hợp AI Agent gợi ý lịch trình cùng hạ tầng MySQL/Docker.',
+      en: 'Led team execution across Spring Boot Clean Architecture, integrated AI concierge agent, and MySQL/Docker deployment.',
     },
     tech: ['Java', 'Spring Boot', 'React', 'MySQL', 'AI Agent'],
     githubUrl: 'https://github.com/capkimkhanh2k5/PBL6_HTTT',
@@ -206,7 +271,7 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
       { stage: '04', label: { vi: 'Đặt chỗ MySQL', en: 'Booking DB' }, detail: 'ACID Safe' },
     ],
     metrics: [
-      { label: { vi: 'Thiết kế', en: 'Pattern' }, value: 'Clean Architecture' },
+      { label: { vi: 'Vai trò', en: 'Roles' }, value: 'Lead · AI · BE · DevOps' },
       { label: { vi: 'Địa điểm', en: 'Region' }, value: 'Da Nang · PBL6' },
     ],
   },
@@ -215,6 +280,7 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
     code: '04',
     name: 'JOBIO',
     image: './images/project-jobio.png',
+    roleBadge: 'Team Lead · AI Engineer · BE · DevOps',
     category: {
       vi: 'Nền tảng Tuyển dụng & Theo dõi Ứng viên',
       en: 'Intelligent Recruitment & ATS Platform',
@@ -224,8 +290,8 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
       en: 'An intelligent recruitment and candidate tracking platform powered by Python/Django, React, and PostgreSQL.',
     },
     architectureNote: {
-      vi: 'Tối ưu luồng sàng lọc ứng viên, đánh giá mức độ phù hợp và quản trị pipeline tuyển dụng trên nền dữ liệu PostgreSQL.',
-      en: 'Streamlines candidate scoring, pipeline stage tracking, and recruiter workflows on Django and PostgreSQL.',
+      vi: 'Phụ trách Team Lead, kiến trúc Django/PostgreSQL, tích hợp luồng sàng lọc thông minh và vận hành triển khai hệ thống.',
+      en: 'Directed team delivery across Django/PostgreSQL backend, intelligent candidate matching logic, and DevOps setup.',
     },
     tech: ['Python', 'Django', 'React', 'PostgreSQL'],
     githubUrl: 'https://github.com/capkimkhanh2k5/JOBIO',
@@ -238,7 +304,7 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
       { stage: '04', label: { vi: 'Giao diện Tuyển dụng', en: 'Recruiter UI' }, detail: 'React App' },
     ],
     metrics: [
-      { label: { vi: 'Backend', en: 'Backend' }, value: 'Python / Django' },
+      { label: { vi: 'Vai trò', en: 'Roles' }, value: 'Lead · AI · BE · DevOps' },
       { label: { vi: 'Cơ sở dữ liệu', en: 'Database' }, value: 'PostgreSQL' },
     ],
   },
@@ -247,6 +313,7 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
     code: '05',
     name: 'Lap3T E-Commerce',
     image: './images/project-lap3t.png',
+    roleBadge: 'Team Lead · AI Engineer · BE · DevOps',
     category: {
       vi: 'Thương mại điện tử Bán lẻ Laptop',
       en: 'Laptop Retail & Order Engine',
@@ -256,8 +323,8 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
       en: 'A specialized laptop retail e-commerce system featuring transactional order workflows and real-time inventory control.',
     },
     architectureNote: {
-      vi: 'Kiểm soát chặt chẽ tồn kho theo từng mã cấu hình phần cứng và trạng thái đơn hàng từ giỏ hàng đến giao nhận.',
-      en: 'Maintains SKU-level stock integrity and deterministic order state transitions using Java Spring Boot and MySQL.',
+      vi: 'Dẫn dắt nhóm và thiết kế luồng xử lý đơn hàng, đồng bộ tồn kho MySQL và vận hành hệ thống thương mại điện tử hoàn chỉnh.',
+      en: 'Led engineering execution for transactional order state machines, SKU inventory synchronization, and deployment.',
     },
     tech: ['Java', 'Spring Boot', 'MySQL', 'Bootstrap'],
     githubUrl: 'https://github.com/capkimkhanh2k5?tab=repositories',
@@ -270,7 +337,7 @@ export const PROJECT_CLUSTERS: ProjectCluster[] = [
       { stage: '04', label: { vi: 'Sổ cái MySQL', en: 'MySQL DB' }, detail: 'Order Ledger' },
     ],
     metrics: [
-      { label: { vi: 'Backend', en: 'Backend' }, value: 'Java Spring Boot' },
+      { label: { vi: 'Vai trò', en: 'Roles' }, value: 'Lead · AI · BE · DevOps' },
       { label: { vi: 'Nghiệp vụ', en: 'Workflow' }, value: 'Order & Stock' },
     ],
   },

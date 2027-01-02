@@ -2,7 +2,7 @@ import { Component, ReactNode, useEffect, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Environment, Lightformer, PerformanceMonitor, Sparkles } from '@react-three/drei';
 import { spatialStore } from '../lib/spatialStore';
-import { NeuralGyroscopeCore } from './NeuralGyroscopeCore';
+import { AiCompanionRobot } from './AiCompanionRobot';
 import { SpatialProjectMonolith } from './SpatialProjectMonolith';
 
 interface ErrorBoundaryState {
@@ -160,7 +160,7 @@ export function StudioSceneCanvas() {
             onIncline={() => setDpr(1.65)}
           />
 
-          <NeuralGyroscopeCore />
+          <AiCompanionRobot />
           <SpatialProjectMonolith />
 
           <Sparkles

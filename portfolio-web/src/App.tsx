@@ -4,6 +4,8 @@ import gsap from 'gsap';
 import { AboutExpertiseSection } from './components/AboutExpertiseSection';
 import { AiSpotlightAndContactSection } from './components/AiSpotlightAndContactSection';
 import { HeroStudioSection } from './components/HeroStudioSection';
+import { LiveRagPipelineSection } from './components/LiveRagPipelineSection';
+import { QuangTriHeritageSection } from './components/QuangTriHeritageSection';
 import { ShowcaseProjectsSection } from './components/ShowcaseProjectsSection';
 import { StudioNavbar } from './components/StudioNavbar';
 import { Language } from './data/profileData';
@@ -92,6 +94,8 @@ export function App() {
       <main id="main" className="relative z-10">
         <HeroStudioSection lang={lang} />
         <AboutExpertiseSection lang={lang} />
+        <QuangTriHeritageSection lang={lang} />
+        <LiveRagPipelineSection lang={lang} />
         <ShowcaseProjectsSection
           lang={lang}
           activeIndex={activeProjectIndex}
